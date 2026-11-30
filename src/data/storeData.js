@@ -622,7 +622,7 @@ export const PRODUCTS = [
     "name": "Bikini Zafiro Trenzado Artesanal",
     "category": "bikinis",
     "categoryLabel": "Bikinis",
-    "price": 45.9,
+    "price": 34.9,
     "image": "./products/bikini-zafiro-trenzado-artesanal-1.png",
     "images": [
       "./products/bikini-zafiro-trenzado-artesanal-1.png"
@@ -669,6 +669,7 @@ export const PRODUCTS = [
       "Única"
     ],
     "description": "Cobertor de playa nude translúcido con sutil brillo dorado y mangas fluidas. Caída suelta y elegante para combinar sobre cualquier traje de baño.",
+    "imagePosition": "center 35%",
     "featured": false,
     "tag": "Glamour",
     "inStock": true
@@ -687,6 +688,7 @@ export const PRODUCTS = [
       "Viste de 42 a 48"
     ],
     "description": "Bikini artesanal en tono marrón chocolate con brillo sutil. Top drapeado con lazada al cuello y braguita de corte favorecedor.",
+    "imagePosition": "center 55%",
     "featured": false,
     "tag": "Nuevo",
     "inStock": true
@@ -781,24 +783,6 @@ export const PRODUCTS = [
     "description": "Set completo de top y falda a juego con detalhes de trenzado artesanal. Ideal para veladas frente al mar.",
     "featured": false,
     "tag": null,
-    "inStock": true
-  },
-  {
-    "id": "pack-zafiro-tropicalia",
-    "name": "Pack Look Completo Zafiro + Tropicália",
-    "category": "conjuntos",
-    "categoryLabel": "Packs Exclusivos",
-    "price": 79.9,
-    "image": "./products/pack-zafiro-tropicalia-1.jpeg",
-    "images": [
-      "./products/pack-zafiro-tropicalia-1.jpeg"
-    ],
-    "sizes": [
-      "Viste de 42 a 48"
-    ],
-    "description": "Pack coordinado: bikini azul trenzado artesanal + kimono largo estampado tropicália. Look de pasarela playera.",
-    "featured": false,
-    "tag": "Pack Especial",
     "inStock": true
   },
   {
@@ -963,7 +947,7 @@ export const PRODUCTS = [
       "./products/bikini-artesanal-solo-1.jpeg"
     ],
     "sizes": [
-      "Única"
+      "Viste del 38 al 42"
     ],
     "description": "Bikini brasileño de confección exclusiva con corte anatómico y acabado delicado para un ajuste cómodo y favorecedor.",
     "featured": false,
@@ -978,10 +962,11 @@ export const PRODUCTS = [
     "price": 69.9,
     "image": "./products/conjunto-bikini-pareo-macrame-1.jpeg",
     "images": [
-      "./products/conjunto-bikini-pareo-macrame-1.jpeg"
+      "./products/conjunto-bikini-pareo-macrame-1.jpeg",
+      "./products/bikini-artesanal-solo-1.jpeg"
     ],
     "sizes": [
-      "Única"
+      "Viste del 38 al 42"
     ],
     "description": "Look playero completo compuesto por bikini de corte brasileño y pareo tejido artesanalmente en macramé.",
     "featured": true,
@@ -999,7 +984,7 @@ export const PRODUCTS = [
       "./products/pareo-macrame-1.jpeg"
     ],
     "sizes": [
-      "Única"
+      "Viste del 38 al 42"
     ],
     "description": "Pareo artesanal tejido a mano en macramé con caída fluida y textura única para elevar cualquier conjunto de baño.",
     "featured": false,
@@ -1012,14 +997,14 @@ export const PRODUCTS = [
     "category": "conjuntos",
     "categoryLabel": "Packs Exclusivos",
     "price": 74.9,
-    "image": "./products/conjunto-completo-ipe-rosa-1.jpeg",
+    "image": "./products/conjunto-completo-ipe-rosa-2.jpeg",
     "images": [
-      "./products/conjunto-completo-ipe-rosa-1.jpeg",
       "./products/conjunto-completo-ipe-rosa-2.jpeg",
-      "./products/conjunto-completo-ipe-rosa-3.jpeg"
+      "./products/conjunto-completo-ipe-rosa-3.jpeg",
+      "./products/conjunto-completo-ipe-rosa-1.jpeg"
     ],
     "sizes": [
-      "Única"
+      "Viste del 38 al 42"
     ],
     "description": "Set completo de tres piezas con pantalón fluido, top y bikini a juego. Una propuesta sofisticada y versátil de la playa al atardecer.",
     "featured": true,
@@ -1037,9 +1022,10 @@ export const PRODUCTS = [
       "./products/conjunto-ipe-rosa-1.jpeg"
     ],
     "sizes": [
-      "Única"
+      "Viste del 38 al 42"
     ],
     "description": "Conjunto elegante de pantalón ligero y top coordinado en tono Ipê Rosa con diseño fresco y caída natural.",
+    "imagePosition": "center 40%",
     "featured": false,
     "tag": "Nuevo",
     "inStock": true
@@ -1055,7 +1041,7 @@ export const PRODUCTS = [
       "./products/biquini-espuma-1.jpeg"
     ],
     "sizes": [
-      "Única"
+      "Viste del 38 al 42"
     ],
     "description": "Bikini blanco luminoso de corte brasileño minimalista y atemporal. Ideal para resaltar el bronceado con elegancia.",
     "featured": false,
@@ -1091,7 +1077,8 @@ export const PRODUCTS = [
     "price": 64.9,
     "image": "./products/conjunto-jacaranda-1.jpeg",
     "images": [
-      "./products/conjunto-jacaranda-1.jpeg"
+      "./products/conjunto-jacaranda-1.jpeg",
+      "./products/biquini-ebano-1.jpeg"
     ],
     "sizes": [
       "Viste del 38 al 42"
