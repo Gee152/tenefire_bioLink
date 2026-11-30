@@ -63,7 +63,7 @@ export default function ProductModal({ product, onClose }) {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="relative w-full max-w-4xl bg-[#FBF9F5] rounded-3xl shadow-2xl border border-[#C59D5F]/40 overflow-y-auto md:overflow-hidden h-[calc(100dvh-16px)] md:h-auto md:max-h-[92vh] flex flex-col md:flex-row">
+      <div className="relative w-full max-w-4xl bg-[#FBF9F5] rounded-3xl shadow-2xl border border-[#C59D5F]/40 overflow-hidden max-h-[calc(100dvh-16px)] md:h-auto md:max-h-[92vh] flex flex-col md:flex-row">
         {/* Botão Fechar */}
         <button
           onClick={onClose}
@@ -74,14 +74,14 @@ export default function ProductModal({ product, onClose }) {
         </button>
 
         {/* Galeria de Fotos Sequencial */}
-        <div className="w-full md:w-1/2 bg-[#F2EDE2]/60 p-1.5 sm:p-3 md:p-6 flex-1 md:flex-initial flex flex-col items-center justify-center md:justify-between min-h-0">
+        <div className="w-full md:w-1/2 bg-[#F2EDE2]/60 p-2 sm:p-3 md:p-6 shrink-0 flex flex-col items-center justify-center md:justify-between min-h-0">
           {/* Imagem Principal: Moldada exatamente às bordas da foto sem fundo branco */}
           <div className="relative w-fit max-w-full mx-auto rounded-2xl overflow-hidden shadow-md border border-[#C59D5F]/30 group/viewer">
             <img
               src={selectedImage || product.image}
               alt={`${product.name} - Vista ${currentImageIndex + 1} | Moda playa artesanal en Tenerife Beach, Canarias`}
               title={`${product.name} - Vista ${currentImageIndex + 1}`}
-              className="block max-h-[60dvh] sm:max-h-[62vh] md:max-h-[68vh] w-auto max-w-full h-auto transition-all duration-300"
+              className="block max-h-[min(48dvh,calc(100dvh-330px))] min-h-[190px] md:max-h-[68vh] w-auto max-w-full h-auto transition-all duration-300"
               decoding="async"
               onError={(e) => {
                 if (!e.currentTarget.dataset.retried) {
@@ -172,8 +172,8 @@ export default function ProductModal({ product, onClose }) {
         </div>
 
         {/* Detalhes do Produto */}
-        <div className="w-full md:w-1/2 p-3.5 pt-2.5 sm:p-5 md:p-8 flex flex-col justify-between shrink-0 md:shrink md:overflow-y-auto">
-          <div className="space-y-2.5 md:space-y-4">
+        <div className="w-full md:w-1/2 p-3.5 pt-2.5 sm:p-4 md:p-8 flex-1 flex flex-col justify-between min-h-0 overflow-y-auto">
+          <div className="space-y-2 md:space-y-4">
             <div className="flex items-center justify-between gap-2 text-[11px] md:text-xs font-bold text-[#C59D5F] uppercase tracking-widest font-display">
               <div className="flex items-center gap-2">
                 <Sparkles size={13} />
@@ -186,12 +186,12 @@ export default function ProductModal({ product, onClose }) {
               )}
             </div>
 
-            <h2 className="font-display text-xl sm:text-2xl md:text-3xl font-bold text-[#062B21] leading-tight">
+            <h2 className="font-display text-lg sm:text-xl md:text-3xl font-bold text-[#062B21] leading-tight">
               {product.name}
             </h2>
 
             {/* Descrição (antes do preço) */}
-            <p className="text-xs sm:text-sm text-[#062B21]/80 leading-relaxed font-sans">
+            <p className="text-xs sm:text-sm text-[#062B21]/80 leading-relaxed font-sans line-clamp-3 md:line-clamp-none">
               {product.description}
             </p>
 
