@@ -2,7 +2,7 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: ["main", "master", "feature/loja-sol-do-brasil"]
+    branches: ["main", "master", "tenerife-beach"]
   workflow_dispatch:
 
 permissions:
