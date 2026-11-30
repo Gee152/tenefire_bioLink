@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <title>Redirecionando...</title>
+    <script>
+      // Single Page Application redirect para GitHub Pages (suporta subpath de repositório)
+      (function() {
+        var path = window.location.pathname;
+        var hash = window.location.hash;
+        var match = path.match(/^(.*)\/(biolink|links|bio)\/?$/i);
+
+        if (match) {
+          var basePath = match[1] || '';
+          var targetPage = match[2].toLowerCase();
+          window.location.replace(
+            basePath + '/?page=' + targetPage + (hash ? hash : '')
+          );
+        } else {
+          // Redireciona para a raiz do projeto (preservando o subpath do repositório se houver)
+          var segments = path.split('/').filter(Boolean);
+          window.location.replace(
+            window.location.origin + '/' + (segments.length > 0 ? segments[0] + '/' : '')
+          );
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <p>Redirecionando...</p>
+  </body>
+</html>

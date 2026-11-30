@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://tenerifebeach.es/</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://tenerifebeach.es/logo-tenerife-beach.jpg</image:loc>
+      <image:title>Tenerife Beach - Bikinis Brasileños y Moda Playa de Lujo en Tenerife</image:title>
+      <image:caption>Tienda online de bikinis brasileños artesanales en Tenerife, Islas Canarias, España y Europa</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tenerifebeach.es/#coleccion</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://tenerifebeach.es/products/conjunto-oro-champan-edicion-limitada-1.jpeg</image:loc>
+      <image:title>Conjunto Oro Champán - Colección Exclusiva Edición Limitada Tenerife Beach</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://tenerifebeach.es/products/bikini-champan-lux-edicion-limitada-1.jpeg</image:loc>
+      <image:title>Bikini Champán Lux - Edición Limitada Tenerife</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://tenerifebeach.es/products/bikini-fucsia-tropical-1.jpg</image:loc>
+      <image:title>Bikini Fucsia Tropical - Bikinis Brasileños en Tenerife</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://tenerifebeach.es/#beneficios</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tenerifebeach.es/#testimonios</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://tenerifebeach.es/#autora</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://tenerifebeach.es/#contacto</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+</urlset>

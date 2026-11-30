@@ -1,42 +1,45 @@
 ---
-name: Tenerife Beach BioLink
-version: 1.0.0
+version: 2.0.0
+name: Danielle Galdino - Prospecção Imobiliária
+description: Rebranding visual e design tokens para Minha Casa Minha Vida e indicação de clientes na Grande Recife
 colors:
-  primary: "#0D9488"
-  primary-light: "#14B8A6"
-  primary-dark: "#0F766E"
-  secondary: "#06B6D4"
-  accent-coral: "#F97316"
-  accent-gold: "#F59E0B"
-  sand: "#F7F3EA"
-  sand-light: "#FDFBF7"
-  sand-deep: "#EFE7D8"
-  volcano: "#090D14"
-  volcano-card: "#0F1622"
-  ocean: "#0A2540"
-  whatsapp: "#25D366"
+  primary: "#F28C0F"
+  primary-hover: "#DE7D09"
+  secondary: "#101C30"
+  secondary-dark: "#0A1220"
+  bg-light: "#F8F8F8"
+  bg-white: "#FFFFFF"
+  border-subtle: "#E5E5E5"
+  text-secondary: "#707070"
+  text-primary: "#101C30"
+  accent-green: "#6FC34B"
 typography:
-  font-primary: "Plus Jakarta Sans, system-ui, sans-serif"
-  font-display: "Outfit, sans-serif"
-  font-serif: "Playfair Display, Georgia, serif"
+  font-heading: "'Montserrat', 'Poppins', sans-serif"
+  font-body: "'Inter', sans-serif"
+rounded:
+  sm: "8px"
+  md: "12px"
+  lg: "16px"
+  xl: "24px"
+  full: "9999px"
 ---
 
-# Tenerife Beach - Design Specification
+# Danielle Galdino | Corretor de Imóveis (CRECI 20367)
 
 ## Overview
-High-conversion mobile editorial bio-link for Tenerife Beach, showcasing Brazilian swimwear tailored to the Canary Islands and Spain.
+Landing page de alta conversão para prospecção de primeiro imóvel (Minha Casa Minha Vida) e programa de indicação ("Indicou, Ganhou R$ 500 no Pix") na Grande Recife (Jaboatão dos Guararapes, Paulista, Abreu e Lima, Recife), em parceria com a RM Home Imobiliária.
 
-## Colors
-- **Turquoise / Sea**: `#0D9488`, `#14B8A6` (Primary brand color, Atlantic ocean vibe)
-- **Sand / Dunes**: `#F7F3EA`, `#FDFBF7` (Light mode backgrounds inspired by Canary beaches)
-- **Volcano**: `#090D14`, `#0F1622` (Dark mode backgrounds inspired by Teide volcanic rock)
-- **Accent**: `#F97316` (Sunset coral), `#F59E0B` (Warm gold)
-- **WhatsApp**: `#25D366`
+## Design Tokens & Cores (PRD Rebranding)
+- **Laranja Destaque (`#F28C0F` / Hover `#DE7D09`)**: Botões de ação principal, badges de destaque, elementos gráficos de ênfase e conversão.
+- **Azul Marinho Corporativo (`#101C30` / Fundo `#0A1220`)**: Solidez, autoridade institucional, fundos escuros, rodapé institucional e textos de alto contraste.
+- **Branco Superfície (`#FFFFFF` / `#F8F8F8`)**: Áreas limpas de conteúdo, cartões de suporte e respiro visual.
+- **Cinzas Neutros de Apoio (`#E5E5E5` / `#707070`)**: Textos secundários e bordas sutis.
 
 ## Typography
-- Primary: Plus Jakarta Sans for UI elements and crisp body text.
-- Display: Outfit for titles and badges.
-- Serif: Playfair Display for editorial accents.
+- Títulos: Montserrat / Poppins em negrito / Black (700/800/900) para impacto visual.
+- Corpo: Inter para máxima legibilidade corporativa.
 
-## Layout
-- Mobile-first frame (`max-w-md`), centered on desktop with glassmorphism touches and rounded editorial corners (`rounded-[32px]`).
+## Componentes
+- **Cards Informativos**: Cantos arredondados (8px a 12px / `rounded-xl`), sombras suaves (`shadow-card-soft`) para profundidade.
+- **Badges de Contato (WhatsApp/Redes)**: Formato pílula (`rounded-full`) com ícones e textos destacados.
+- **Rodapé Institucional**: Fundo Azul Marinho (`#101C30`), centralizado, com logotipo e credenciais.
