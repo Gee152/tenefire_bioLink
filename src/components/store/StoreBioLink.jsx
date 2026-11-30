@@ -145,7 +145,7 @@ export default function StoreBioLink({ onNavigateToStore }) {
       icon: Store,
       onClick: () => {
         if (onNavigateToStore) onNavigateToStore();
-        else window.location.href = '/';
+        else window.location.href = './';
       },
     },
     {
@@ -231,7 +231,7 @@ export default function StoreBioLink({ onNavigateToStore }) {
         {/* Barra Flutuante Superior (Tema e Compartilhar) */}
         <div className="absolute top-4 inset-x-4 z-30 flex items-center justify-between pointer-events-auto">
           <button
-            onClick={() => (onNavigateToStore ? onNavigateToStore() : (window.location.href = '/'))}
+            onClick={() => (onNavigateToStore ? onNavigateToStore() : (window.location.href = './'))}
             className={`px-3 py-2 rounded-full transition-all shadow-md active:scale-95 flex items-center gap-1.5 text-[11px] font-display font-bold uppercase tracking-wider cursor-pointer ${
               !isDark
                 ? 'bg-[#FBF9F5]/90 hover:bg-white text-[#062B21] border border-[#C59D5F]/40'
@@ -274,7 +274,7 @@ export default function StoreBioLink({ onNavigateToStore }) {
         {/* 1. Topo Editorial: Foto Tropical com Fade Orgânico */}
         <div className="relative w-full h-[350px] sm:h-[400px] overflow-hidden select-none shrink-0">
           <img
-            src="/slides/slide-1-piscinas-naturais.jpg"
+            src="./slides/slide-1-piscinas-naturais.jpg"
             alt="Tenerife Beach - Moda Playa Brasileña"
             className="w-full h-full object-cover object-center scale-105"
           />
@@ -294,7 +294,7 @@ export default function StoreBioLink({ onNavigateToStore }) {
             <div className="text-center space-y-2">
               <div className="w-24 h-24 mx-auto rounded-full overflow-hidden border-[3px] border-[#C59D5F] shadow-2xl shadow-black/50 bg-[#042921]">
                 <img
-                  src="/logo-tenerife-beach-circle.png"
+                  src="./logo-tenerife-beach-circle.png"
                   alt={STORE_CONFIG.name}
                   className="w-full h-full object-cover"
                 />

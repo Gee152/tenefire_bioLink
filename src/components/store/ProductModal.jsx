@@ -88,11 +88,11 @@ export default function ProductModal({ product, onClose }) {
                   e.currentTarget.dataset.retried = 'true';
                   const current = e.currentTarget.src;
                   if (current.includes('trenza-negra')) {
-                    e.currentTarget.src = '/products/conjunto-trenza-negra-1.png';
+                    e.currentTarget.src = './products/conjunto-trenza-negra-1.png';
                   } else if (current.includes('conjunto-falda-trenza-negra-1')) {
-                    e.currentTarget.src = '/products/falda-trenza-negra-1.png';
+                    e.currentTarget.src = './products/falda-trenza-negra-1.png';
                   } else if (current.includes('conjunto-falda-trenza-negra-2')) {
-                    e.currentTarget.src = '/products/falda-trenza-negra-2.png';
+                    e.currentTarget.src = './products/falda-trenza-negra-2.png';
                   }
                 }
               }}
@@ -153,11 +153,11 @@ export default function ProductModal({ product, onClose }) {
                         e.currentTarget.dataset.retried = 'true';
                         const current = e.currentTarget.src;
                         if (current.includes('trenza-negra')) {
-                          e.currentTarget.src = '/products/conjunto-trenza-negra-1.png';
+                          e.currentTarget.src = './products/conjunto-trenza-negra-1.png';
                         } else if (current.includes('conjunto-falda-trenza-negra-1')) {
-                          e.currentTarget.src = '/products/falda-trenza-negra-1.png';
+                          e.currentTarget.src = './products/falda-trenza-negra-1.png';
                         } else if (current.includes('conjunto-falda-trenza-negra-2')) {
-                          e.currentTarget.src = '/products/falda-trenza-negra-2.png';
+                          e.currentTarget.src = './products/falda-trenza-negra-2.png';
                         }
                       }
                     }}

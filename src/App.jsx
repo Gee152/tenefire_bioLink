@@ -14,21 +14,30 @@ import StoreStructuredData from './components/store/StoreStructuredData';
 import StoreBioLink from './components/store/StoreBioLink';
 import { ArrowUp } from 'lucide-react';
 
+const isBioLinkRoute = () => {
+  if (typeof window === 'undefined') return false;
+  const path = window.location.pathname.toLowerCase().replace(/\/+$/, '');
+  const pageParam = new URLSearchParams(window.location.search).get('page')?.toLowerCase();
+  const hash = window.location.hash.toLowerCase();
+  return (
+    path.endsWith('/biolink') ||
+    path.endsWith('/links') ||
+    path.endsWith('/bio') ||
+    pageParam === 'biolink' ||
+    pageParam === 'links' ||
+    pageParam === 'bio' ||
+    hash === '#biolink'
+  );
+};
+
 export default function App() {
   const [activeCategory, setActiveCategory] = useState('edicion-limitada');
   const [showScrollTop, setShowScrollTop] = useState(false);
-  const [isBioLinkView, setIsBioLinkView] = useState(() => {
-    if (typeof window === 'undefined') return false;
-    const path = window.location.pathname.toLowerCase();
-    return path === '/biolink' || path === '/links' || path === '/bio' || window.location.hash === '#biolink';
-  });
+  const [isBioLinkView, setIsBioLinkView] = useState(isBioLinkRoute);
 
   useEffect(() => {
     const handleRouteChange = () => {
-      const path = window.location.pathname.toLowerCase();
-      setIsBioLinkView(
-        path === '/biolink' || path === '/links' || path === '/bio' || window.location.hash === '#biolink'
-      );
+      setIsBioLinkView(isBioLinkRoute());
     };
     window.addEventListener('popstate', handleRouteChange);
     window.addEventListener('hashchange', handleRouteChange);
@@ -39,7 +48,8 @@ export default function App() {
   }, []);
 
   const navigateToStore = () => {
-    window.history.pushState({}, '', '/');
+    const cleanPath = window.location.pathname.replace(/\/(biolink|links|bio)\/?$/i, '/') || './';
+    window.history.pushState({}, '', cleanPath);
     setIsBioLinkView(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };

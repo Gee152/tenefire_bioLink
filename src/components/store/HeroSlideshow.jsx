@@ -3,19 +3,19 @@ import React, { useState, useEffect } from 'react';
 export const HERO_SLIDES = [
   {
     id: 1,
-    image: '/slides/slide-1-piscinas-naturais.jpg',
+    image: './slides/slide-1-piscinas-naturais.jpg',
     alt: 'Piscinas naturais de águas cristalinas e barcos coloridos do Nordeste',
     title: 'Piscinas Naturais & Recifes',
   },
   {
     id: 2,
-    image: '/slides/slide-2-coqueiral-reflexo.jpg',
+    image: './slides/slide-2-coqueiral-reflexo.jpg',
     alt: 'Coqueirais tropicais com reflexo dourado do sol na areia',
     title: 'Coqueirais & Brisa Tropical',
   },
   {
     id: 3,
-    image: '/slides/slide-3-praia-paradisica.jpg',
+    image: './slides/slide-3-praia-paradisica.jpg',
     alt: 'Praia paradisíaca de areia dourada e coqueiros do Nordeste',
     title: 'Praia Paradisíaca do Nordeste',
   },

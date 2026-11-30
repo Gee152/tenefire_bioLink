@@ -4,25 +4,24 @@
     <meta charset="utf-8">
     <title>Redirecionando...</title>
     <script>
-      // Single Page Application redirect para GitHub Pages
-      // Converte rotas diretas (ex: /links ou /bio) em parâmetros de busca para o index.html
+      // Single Page Application redirect para GitHub Pages (suporta subpath de repositório)
       (function() {
         var path = window.location.pathname;
-        var search = window.location.search;
         var hash = window.location.hash;
+        var match = path.match(/^(.*)\/(biolink|links|bio)\/?$/i);
 
-        // Se o caminho terminar com /links ou /bio
-        if (path.endsWith('/links') || path.endsWith('/bio')) {
-          var targetPage = path.endsWith('/bio') ? 'bio' : 'links';
-          var basePath = path.replace(/\/(links|bio)\/?$/, '');
+        if (match) {
+          var basePath = match[1] || '';
+          var targetPage = match[2].toLowerCase();
           window.location.replace(
             basePath + '/?page=' + targetPage + (hash ? hash : '')
           );
         } else {
-          // Redireciona para a raiz preservando o path via hash
+          // Redireciona para a raiz do projeto (preservando o subpath do repositório se houver)
           var segments = path.split('/').filter(Boolean);
-          // Redireciona para o index.html com o caminho restante
-          window.location.replace(window.location.origin + '/' + (segments.length > 0 ? segments[0] + '/' : ''));
+          window.location.replace(
+            window.location.origin + '/' + (segments.length > 0 ? segments[0] + '/' : '')
+          );
         }
       })();
     </script>

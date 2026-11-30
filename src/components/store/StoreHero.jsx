@@ -62,7 +62,7 @@ export default function StoreHero({ onViewCollection }) {
           <div className="flex lg:hidden justify-center">
             <div className="w-40 h-40 sm:w-44 sm:h-44 rounded-full overflow-hidden border-[3px] border-[#C59D5F] shadow-2xl shadow-black/80 bg-[#042921] hover:scale-105 transition-transform duration-300">
               <img
-                src="/logo-tenerife-beach-circle.png"
+                src="./logo-tenerife-beach-circle.png"
                 alt={STORE_CONFIG.name}
                 className="w-full h-full object-cover"
               />

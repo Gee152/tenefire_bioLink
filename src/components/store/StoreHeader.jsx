@@ -75,7 +75,7 @@ export default function StoreHeader({ activeCategory, onSelectCategory }) {
               >
                 <div className="relative h-full aspect-square rounded-full overflow-hidden border-2 border-[#C59D5F] shadow-lg shadow-black/40 group-hover:scale-105 transition-transform duration-300 bg-[#042921]">
                   <img
-                    src="/logo-tenerife-beach-circle.png"
+                    src="./logo-tenerife-beach-circle.png"
                     alt={STORE_CONFIG.name}
                     className="w-full h-full object-cover"
                   />

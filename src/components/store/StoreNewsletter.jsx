@@ -47,7 +47,7 @@ export default function StoreNewsletter() {
         }}
       >
         <img
-          src="/slides/slide-2-coqueiral-reflexo.jpg"
+          src="./slides/slide-2-coqueiral-reflexo.jpg"
           alt="Brisa tropical"
           className="w-full h-full object-cover object-center"
           loading="lazy"

@@ -24,7 +24,7 @@ export const STORE_CONFIG = {
   location: "Tenerife, Islas Canarias 🇮🇨",
   shippingInfo: "Envío a todas las Islas Canarias 🇮🇨 y España 🇪🇸",
   announcement: "🌴 Tienda Online en Tenerife • Envíos a todas las Islas Canarias 🇮🇨 y España 🇪🇸 • Piezas Exclusivas Hechas a Mano ✨",
-  logo: "/logo-tenerife-beach.png",
+  logo: "./logo-tenerife-beach.png",
   instagram: "@tenerife_beach",
   instagramUrl: "https://www.instagram.com/tenerife_beach/",
   whatsappNumber: "34612345678",
@@ -44,21 +44,21 @@ export const CATEGORIES = [
     name: "Todos los Modelos",
     slug: "todos",
     description: "Colección completa de moda de playa brasileña artesanal",
-    image: "/products/biquini-cacau-dourado-1.png",
+    image: "./products/biquini-cacau-dourado-1.png",
   },
   {
     id: "bikinis",
     name: "Bikinis & Bañadores",
     slug: "bikinis",
     description: "Piezas exclusivas con cortes brasileños, macramé y cristales",
-    image: "/products/biquini-safira-dourada-1.png",
+    image: "./products/biquini-safira-dourada-1.png",
   },
   {
     id: "vestidos",
     name: "Vestidos, Batas & Kimonos",
     slug: "vestidos",
     description: "Elegancia playera, frescura y tejidos de caída impecable",
-    image: "/products/vestido-atardecer-naranja-1.png",
+    image: "./products/vestido-atardecer-naranja-1.png",
     imagePosition: "center 55%",
   },
   {
@@ -66,14 +66,14 @@ export const CATEGORIES = [
     name: "Conjuntos Exclusivos",
     slug: "conjuntos",
     description: "Looks completos diseñados para destacar en la playa o resort",
-    image: "/products/conjunto-jade-glow-verde-salvia-1.jpeg",
+    image: "./products/conjunto-jade-glow-verde-salvia-1.jpeg",
   },
   {
     id: "accesorios",
     name: "Faldas, Pareos & Pantalonas",
     slug: "accesorios",
     description: "Pareos versátiles, faldas macramé y piezas de verano",
-    image: "/products/pareo-encanto-nordestino-1.png",
+    image: "./products/pareo-encanto-nordestino-1.png",
   },
 ];
 
@@ -84,12 +84,12 @@ export const PRODUCTS = [
     "category": "edicion-limitada",
     "categoryLabel": "Colección exclusiva · Edición limitada",
     "price": 49.9,
-    "image": "/products/conjunto-oro-champan-edicion-limitada-1.jpeg",
+    "image": "./products/conjunto-oro-champan-edicion-limitada-1.jpeg",
     "images": [
-      "/products/conjunto-oro-champan-edicion-limitada-1.jpeg",
-      "/products/conjunto-oro-champan-edicion-limitada-2.jpeg",
-      "/products/conjunto-oro-champan-edicion-limitada-3.jpeg",
-      "/products/conjunto-oro-champan-edicion-limitada-4.jpeg"
+      "./products/conjunto-oro-champan-edicion-limitada-1.jpeg",
+      "./products/conjunto-oro-champan-edicion-limitada-2.jpeg",
+      "./products/conjunto-oro-champan-edicion-limitada-3.jpeg",
+      "./products/conjunto-oro-champan-edicion-limitada-4.jpeg"
     ],
     "sizes": [
       "Viste de 42 a 48"
@@ -105,10 +105,10 @@ export const PRODUCTS = [
     "category": "edicion-limitada",
     "categoryLabel": "Colección exclusiva · Edición limitada",
     "price": 39.9,
-    "image": "/products/bikini-champan-lux-edicion-limitada-1.jpeg",
+    "image": "./products/bikini-champan-lux-edicion-limitada-1.jpeg",
     "images": [
-      "/products/bikini-champan-lux-edicion-limitada-1.jpeg",
-      "/products/bikini-champan-lux-edicion-limitada-2.jpeg"
+      "./products/bikini-champan-lux-edicion-limitada-1.jpeg",
+      "./products/bikini-champan-lux-edicion-limitada-2.jpeg"
     ],
     "sizes": [
       "Viste del 38 al 40"
@@ -124,10 +124,10 @@ export const PRODUCTS = [
     "category": "edicion-limitada",
     "categoryLabel": "Colección exclusiva · Edición limitada",
     "price": 44.9,
-    "image": "/products/vestido-perla-de-sal-edicion-limitada-1.jpeg",
+    "image": "./products/vestido-perla-de-sal-edicion-limitada-1.jpeg",
     "images": [
-      "/products/vestido-perla-de-sal-edicion-limitada-1.jpeg",
-      "/products/vestido-perla-de-sal-edicion-limitada-2.jpeg"
+      "./products/vestido-perla-de-sal-edicion-limitada-1.jpeg",
+      "./products/vestido-perla-de-sal-edicion-limitada-2.jpeg"
     ],
     "sizes": [
       "Viste de 42 a 48"
@@ -143,11 +143,11 @@ export const PRODUCTS = [
     "category": "bikinis",
     "categoryLabel": "Bikinis",
     "price": 42.9,
-    "image": "/products/bikini-fucsia-tropical-1.jpg",
+    "image": "./products/bikini-fucsia-tropical-1.jpg",
     "images": [
-      "/products/bikini-fucsia-tropical-1.jpg",
-      "/products/bikini-fucsia-tropical-2.jpg",
-      "/products/bikini-fucsia-tropical-3.jpg"
+      "./products/bikini-fucsia-tropical-1.jpg",
+      "./products/bikini-fucsia-tropical-2.jpg",
+      "./products/bikini-fucsia-tropical-3.jpg"
     ],
     "sizes": [
       "Viste de 42 a 48"
@@ -163,9 +163,9 @@ export const PRODUCTS = [
     "category": "bikinis",
     "categoryLabel": "Bañadores",
     "price": 49.9,
-    "image": "/products/banador-diosa-macrame-1.jpeg",
+    "image": "./products/banador-diosa-macrame-1.jpeg",
     "images": [
-      "/products/banador-diosa-macrame-1.jpeg"
+      "./products/banador-diosa-macrame-1.jpeg"
     ],
     "sizes": [
       "Viste de 42 a 48"
@@ -181,10 +181,10 @@ export const PRODUCTS = [
     "category": "bikinis",
     "categoryLabel": "Bañadores",
     "price": 49.9,
-    "image": "/products/banador-esmeralda-cristal-1.jpeg",
+    "image": "./products/banador-esmeralda-cristal-1.jpeg",
     "images": [
-      "/products/banador-esmeralda-cristal-1.jpeg",
-      "/products/banador-esmeralda-cristal-2.jpeg"
+      "./products/banador-esmeralda-cristal-1.jpeg",
+      "./products/banador-esmeralda-cristal-2.jpeg"
     ],
     "sizes": [
       "Viste de 42 a 48"
@@ -200,10 +200,10 @@ export const PRODUCTS = [
     "category": "bikinis",
     "categoryLabel": "Bikinis",
     "price": 36.9,
-    "image": "/products/bikini-concha-carioca-1.png",
+    "image": "./products/bikini-concha-carioca-1.png",
     "images": [
-      "/products/bikini-concha-carioca-1.png",
-      "/products/bikini-concha-carioca-2.png"
+      "./products/bikini-concha-carioca-1.png",
+      "./products/bikini-concha-carioca-2.png"
     ],
     "sizes": [
       "Viste de 42 a 48"
@@ -219,10 +219,10 @@ export const PRODUCTS = [
     "category": "bikinis",
     "categoryLabel": "Bikinis",
     "price": 42.9,
-    "image": "/products/biquini-cacau-dourado-1.png",
+    "image": "./products/biquini-cacau-dourado-1.png",
     "images": [
-      "/products/biquini-cacau-dourado-1.png",
-      "/products/biquini-cacau-dourado-2.png"
+      "./products/biquini-cacau-dourado-1.png",
+      "./products/biquini-cacau-dourado-2.png"
     ],
     "sizes": [
       "Viste de 42 a 48"
@@ -238,10 +238,10 @@ export const PRODUCTS = [
     "category": "bikinis",
     "categoryLabel": "Bikinis",
     "price": 44.9,
-    "image": "/products/biquini-flor-de-ipanema-1.png",
+    "image": "./products/biquini-flor-de-ipanema-1.png",
     "images": [
-      "/products/biquini-flor-de-ipanema-1.png",
-      "/products/biquini-flor-de-ipanema-2.png"
+      "./products/biquini-flor-de-ipanema-1.png",
+      "./products/biquini-flor-de-ipanema-2.png"
     ],
     "sizes": [
       "Viste de 42 a 48"
@@ -257,11 +257,11 @@ export const PRODUCTS = [
     "category": "bikinis",
     "categoryLabel": "Bikinis",
     "price": 49.9,
-    "image": "/products/biquini-safira-dourada-1.png",
+    "image": "./products/biquini-safira-dourada-1.png",
     "images": [
-      "/products/biquini-safira-dourada-1.png",
-      "/products/biquini-safira-dourada-2.png",
-      "/products/biquini-safira-dourada-3.png"
+      "./products/biquini-safira-dourada-1.png",
+      "./products/biquini-safira-dourada-2.png",
+      "./products/biquini-safira-dourada-3.png"
     ],
     "sizes": [
       "Viste de 42 a 48"
@@ -277,11 +277,11 @@ export const PRODUCTS = [
     "category": "vestidos",
     "categoryLabel": "Batas & Salidas",
     "price": 34.9,
-    "image": "/products/bata-encanto-brillo-brasileno-1.png",
+    "image": "./products/bata-encanto-brillo-brasileno-1.png",
     "images": [
-      "/products/bata-encanto-brillo-brasileno-1.png",
-      "/products/bata-encanto-brillo-brasileno-2.png",
-      "/products/bata-encanto-brillo-brasileno-3.png"
+      "./products/bata-encanto-brillo-brasileno-1.png",
+      "./products/bata-encanto-brillo-brasileno-2.png",
+      "./products/bata-encanto-brillo-brasileno-3.png"
     ],
     "sizes": [
       "Viste de 42 a 48"
@@ -297,11 +297,11 @@ export const PRODUCTS = [
     "category": "vestidos",
     "categoryLabel": "Batas & Salidas",
     "price": 39.9,
-    "image": "/products/bata-riviera-pink-1.png",
+    "image": "./products/bata-riviera-pink-1.png",
     "images": [
-      "/products/bata-riviera-pink-1.png",
-      "/products/bata-riviera-pink-2.png",
-      "/products/bata-riviera-pink-3.png"
+      "./products/bata-riviera-pink-1.png",
+      "./products/bata-riviera-pink-2.png",
+      "./products/bata-riviera-pink-3.png"
     ],
     "sizes": [
       "Viste de 42 a 48"
@@ -317,10 +317,10 @@ export const PRODUCTS = [
     "category": "vestidos",
     "categoryLabel": "Alta Costura Artesanal",
     "price": 59.9,
-    "image": "/products/bossa-de-ipanema-macrame-1.png",
+    "image": "./products/bossa-de-ipanema-macrame-1.png",
     "images": [
-      "/products/bossa-de-ipanema-macrame-1.png",
-      "/products/bossa-de-ipanema-macrame-2.png"
+      "./products/bossa-de-ipanema-macrame-1.png",
+      "./products/bossa-de-ipanema-macrame-2.png"
     ],
     "sizes": [
       "Viste de 42 a 48"
@@ -336,10 +336,10 @@ export const PRODUCTS = [
     "category": "vestidos",
     "categoryLabel": "Kimonos & Salidas",
     "price": 29.9,
-    "image": "/products/kimono-bossa-luxe-1.png",
+    "image": "./products/kimono-bossa-luxe-1.png",
     "images": [
-      "/products/kimono-bossa-luxe-1.png",
-      "/products/kimono-bossa-luxe-2.png"
+      "./products/kimono-bossa-luxe-1.png",
+      "./products/kimono-bossa-luxe-2.png"
     ],
     "sizes": [
       "Única"
@@ -355,10 +355,10 @@ export const PRODUCTS = [
     "category": "vestidos",
     "categoryLabel": "Vestidos",
     "price": 43.9,
-    "image": "/products/vestido-atardecer-naranja-1.png",
+    "image": "./products/vestido-atardecer-naranja-1.png",
     "images": [
-      "/products/vestido-atardecer-naranja-1.png",
-      "/products/vestido-atardecer-naranja-2.jpeg"
+      "./products/vestido-atardecer-naranja-1.png",
+      "./products/vestido-atardecer-naranja-2.jpeg"
     ],
     "sizes": [
       "Viste de 42 a 48"
@@ -375,10 +375,10 @@ export const PRODUCTS = [
     "category": "vestidos",
     "categoryLabel": "Vestidos",
     "price": 39.9,
-    "image": "/products/vestido-azul-noronha-1.png",
+    "image": "./products/vestido-azul-noronha-1.png",
     "images": [
-      "/products/vestido-azul-noronha-1.png",
-      "/products/vestido-azul-noronha-2.png"
+      "./products/vestido-azul-noronha-1.png",
+      "./products/vestido-azul-noronha-2.png"
     ],
     "sizes": [
       "Viste de 42 a 48"
@@ -394,11 +394,11 @@ export const PRODUCTS = [
     "category": "vestidos",
     "categoryLabel": "Vestidos",
     "price": 39.9,
-    "image": "/products/vestido-encanto-de-safira-1.png",
+    "image": "./products/vestido-encanto-de-safira-1.png",
     "images": [
-      "/products/vestido-encanto-de-safira-1.png",
-      "/products/vestido-encanto-de-safira-2.png",
-      "/products/vestido-encanto-de-safira-3.png"
+      "./products/vestido-encanto-de-safira-1.png",
+      "./products/vestido-encanto-de-safira-2.png",
+      "./products/vestido-encanto-de-safira-3.png"
     ],
     "sizes": [
       "Viste de 42 a 48"
@@ -414,10 +414,10 @@ export const PRODUCTS = [
     "category": "conjuntos",
     "categoryLabel": "Conjuntos",
     "price": 59.9,
-    "image": "/products/conjunto-jade-glow-verde-salvia-1.jpeg",
+    "image": "./products/conjunto-jade-glow-verde-salvia-1.jpeg",
     "images": [
-      "/products/conjunto-jade-glow-verde-salvia-1.jpeg",
-      "/products/conjunto-jade-glow-verde-salvia-2.jpeg"
+      "./products/conjunto-jade-glow-verde-salvia-1.jpeg",
+      "./products/conjunto-jade-glow-verde-salvia-2.jpeg"
     ],
     "sizes": [
       "Viste de 42 a 48"
@@ -433,10 +433,10 @@ export const PRODUCTS = [
     "category": "conjuntos",
     "categoryLabel": "Conjuntos",
     "price": 54.9,
-    "image": "/products/conjunto-mar-de-menta-1.png",
+    "image": "./products/conjunto-mar-de-menta-1.png",
     "images": [
-      "/products/conjunto-mar-de-menta-1.png",
-      "/products/conjunto-mar-de-menta-2.png"
+      "./products/conjunto-mar-de-menta-1.png",
+      "./products/conjunto-mar-de-menta-2.png"
     ],
     "sizes": [
       "Viste de 42 a 48"
@@ -452,13 +452,13 @@ export const PRODUCTS = [
     "category": "accesorios",
     "categoryLabel": "Pareos Artesanales",
     "price": 29.9,
-    "image": "/products/pareo-encanto-nordestino-1.png",
+    "image": "./products/pareo-encanto-nordestino-1.png",
     "images": [
-      "/products/pareo-encanto-nordestino-1.png",
-      "/products/pareo-encanto-nordestino-2.png",
-      "/products/pareo-encanto-nordestino-3.png",
-      "/products/pareo-encanto-nordestino-4.png",
-      "/products/pareo-encanto-nordestino-5.png"
+      "./products/pareo-encanto-nordestino-1.png",
+      "./products/pareo-encanto-nordestino-2.png",
+      "./products/pareo-encanto-nordestino-3.png",
+      "./products/pareo-encanto-nordestino-4.png",
+      "./products/pareo-encanto-nordestino-5.png"
     ],
     "sizes": [
       "Única"
@@ -474,9 +474,9 @@ export const PRODUCTS = [
     "category": "bikinis",
     "categoryLabel": "Bañadores",
     "price": 45.9,
-    "image": "/products/banador-flor-de-fuego-1.png",
+    "image": "./products/banador-flor-de-fuego-1.png",
     "images": [
-      "/products/banador-flor-de-fuego-1.png"
+      "./products/banador-flor-de-fuego-1.png"
     ],
     "sizes": [
       "Viste de 42 a 48"
@@ -492,10 +492,10 @@ export const PRODUCTS = [
     "category": "bikinis",
     "categoryLabel": "Bañadores",
     "price": 44.9,
-    "image": "/products/banador-oro-negro-1.png",
+    "image": "./products/banador-oro-negro-1.png",
     "images": [
-      "/products/banador-oro-negro-1.png",
-      "/products/banador-oro-negro-2.png"
+      "./products/banador-oro-negro-1.png",
+      "./products/banador-oro-negro-2.png"
     ],
     "sizes": [
       "Viste de 42 a 48"
@@ -511,9 +511,9 @@ export const PRODUCTS = [
     "category": "bikinis",
     "categoryLabel": "Bikinis",
     "price": 45.9,
-    "image": "/products/bikini-concha-marron-1.png",
+    "image": "./products/bikini-concha-marron-1.png",
     "images": [
-      "/products/bikini-concha-marron-1.png"
+      "./products/bikini-concha-marron-1.png"
     ],
     "sizes": [
       "Viste de 42 a 48"
@@ -529,10 +529,10 @@ export const PRODUCTS = [
     "category": "bikinis",
     "categoryLabel": "Bikinis",
     "price": 45.9,
-    "image": "/products/bikini-escarlata-macrame-curvy-1.png",
+    "image": "./products/bikini-escarlata-macrame-curvy-1.png",
     "images": [
-      "/products/bikini-escarlata-macrame-curvy-1.png",
-      "/products/bikini-escarlata-macrame-curvy-2.png"
+      "./products/bikini-escarlata-macrame-curvy-1.png",
+      "./products/bikini-escarlata-macrame-curvy-2.png"
     ],
     "sizes": [
       "Viste de 42 a 48"
@@ -548,9 +548,9 @@ export const PRODUCTS = [
     "category": "bikinis",
     "categoryLabel": "Bikinis",
     "price": 45.9,
-    "image": "/products/bikini-luna-negra-1.png",
+    "image": "./products/bikini-luna-negra-1.png",
     "images": [
-      "/products/bikini-luna-negra-1.png"
+      "./products/bikini-luna-negra-1.png"
     ],
     "sizes": [
       "Viste de 42 a 48"
@@ -566,10 +566,10 @@ export const PRODUCTS = [
     "category": "bikinis",
     "categoryLabel": "Bikinis",
     "price": 45.9,
-    "image": "/products/bikini-perla-crema-1.png",
+    "image": "./products/bikini-perla-crema-1.png",
     "images": [
-      "/products/bikini-perla-crema-1.png",
-      "/products/bikini-perla-crema-2.jpeg"
+      "./products/bikini-perla-crema-1.png",
+      "./products/bikini-perla-crema-2.jpeg"
     ],
     "sizes": [
       "Viste de 42 a 48"
@@ -585,10 +585,10 @@ export const PRODUCTS = [
     "category": "bikinis",
     "categoryLabel": "Bikinis",
     "price": 44.9,
-    "image": "/products/bikini-rubi-1.png",
+    "image": "./products/bikini-rubi-1.png",
     "images": [
-      "/products/bikini-rubi-1.png",
-      "/products/bikini-rubi-2.png"
+      "./products/bikini-rubi-1.png",
+      "./products/bikini-rubi-2.png"
     ],
     "sizes": [
       "Viste de 42 a 48"
@@ -604,10 +604,10 @@ export const PRODUCTS = [
     "category": "bikinis",
     "categoryLabel": "Bikinis",
     "price": 39.9,
-    "image": "/products/bikini-verde-esmeralda-1.png",
+    "image": "./products/bikini-verde-esmeralda-1.png",
     "images": [
-      "/products/bikini-verde-esmeralda-1.png",
-      "/products/bikini-verde-esmeralda-2.png"
+      "./products/bikini-verde-esmeralda-1.png",
+      "./products/bikini-verde-esmeralda-2.png"
     ],
     "sizes": [
       "Viste de 42 a 48"
@@ -623,9 +623,9 @@ export const PRODUCTS = [
     "category": "bikinis",
     "categoryLabel": "Bikinis",
     "price": 45.9,
-    "image": "/products/bikini-zafiro-trenzado-artesanal-1.png",
+    "image": "./products/bikini-zafiro-trenzado-artesanal-1.png",
     "images": [
-      "/products/bikini-zafiro-trenzado-artesanal-1.png"
+      "./products/bikini-zafiro-trenzado-artesanal-1.png"
     ],
     "sizes": [
       "Viste de 42 a 48"
@@ -641,10 +641,10 @@ export const PRODUCTS = [
     "category": "bikinis",
     "categoryLabel": "Bañadores",
     "price": 39.9,
-    "image": "/products/maio-encanto-tropical-1.png",
+    "image": "./products/maio-encanto-tropical-1.png",
     "images": [
-      "/products/maio-encanto-tropical-1.png",
-      "/products/maio-encanto-tropical-2.png"
+      "./products/maio-encanto-tropical-1.png",
+      "./products/maio-encanto-tropical-2.png"
     ],
     "sizes": [
       "Viste de 42 a 48"
@@ -660,10 +660,10 @@ export const PRODUCTS = [
     "category": "conjuntos",
     "categoryLabel": "Conjuntos",
     "price": 44.9,
-    "image": "/products/bluson-largo-dunas-1.jpeg?v=3",
+    "image": "./products/bluson-largo-dunas-1.jpeg?v=3",
     "images": [
-      "/products/bluson-largo-dunas-1.jpeg?v=3",
-      "/products/bluson-largo-dunas-2.png?v=3"
+      "./products/bluson-largo-dunas-1.jpeg?v=3",
+      "./products/bluson-largo-dunas-2.png?v=3"
     ],
     "sizes": [
       "Única"
@@ -679,9 +679,9 @@ export const PRODUCTS = [
     "category": "bikinis",
     "categoryLabel": "Bikinis",
     "price": 42.9,
-    "image": "/products/bikini-moka-glow-1.jpeg?v=4",
+    "image": "./products/bikini-moka-glow-1.jpeg?v=4",
     "images": [
-      "/products/bikini-moka-glow-1.jpeg?v=4"
+      "./products/bikini-moka-glow-1.jpeg?v=4"
     ],
     "sizes": [
       "Viste de 42 a 48"
@@ -697,10 +697,10 @@ export const PRODUCTS = [
     "category": "vestidos",
     "categoryLabel": "Vestidos",
     "price": 39.9,
-    "image": "/products/vestido-esmeralda-tropical-1.png",
+    "image": "./products/vestido-esmeralda-tropical-1.png",
     "images": [
-      "/products/vestido-esmeralda-tropical-1.png",
-      "/products/vestido-esmeralda-tropical-2.png"
+      "./products/vestido-esmeralda-tropical-1.png",
+      "./products/vestido-esmeralda-tropical-2.png"
     ],
     "sizes": [
       "Viste de 42 a 48"
@@ -716,9 +716,9 @@ export const PRODUCTS = [
     "category": "vestidos",
     "categoryLabel": "Vestidos",
     "price": 35.9,
-    "image": "/products/vestido-selva-dorada-1.jpeg",
+    "image": "./products/vestido-selva-dorada-1.jpeg",
     "images": [
-      "/products/vestido-selva-dorada-1.jpeg"
+      "./products/vestido-selva-dorada-1.jpeg"
     ],
     "sizes": [
       "Viste de 42 a 48"
@@ -734,10 +734,10 @@ export const PRODUCTS = [
     "category": "conjuntos",
     "categoryLabel": "Conjuntos",
     "price": 39.9,
-    "image": "/products/conjunto-encanto-del-nordeste-1.png",
+    "image": "./products/conjunto-encanto-del-nordeste-1.png",
     "images": [
-      "/products/conjunto-encanto-del-nordeste-1.png",
-      "/products/conjunto-encanto-del-nordeste-2.png"
+      "./products/conjunto-encanto-del-nordeste-1.png",
+      "./products/conjunto-encanto-del-nordeste-2.png"
     ],
     "sizes": [
       "Viste de 42 a 48"
@@ -753,9 +753,9 @@ export const PRODUCTS = [
     "category": "conjuntos",
     "categoryLabel": "Conjuntos",
     "price": 69.9,
-    "image": "/products/conjunto-flor-de-fuego-1.png",
+    "image": "./products/conjunto-flor-de-fuego-1.png",
     "images": [
-      "/products/conjunto-flor-de-fuego-1.png"
+      "./products/conjunto-flor-de-fuego-1.png"
     ],
     "sizes": [
       "Viste de 42 a 48"
@@ -771,9 +771,9 @@ export const PRODUCTS = [
     "category": "conjuntos",
     "categoryLabel": "Conjuntos",
     "price": 54.9,
-    "image": "/products/trenza-negra-1.png?v=2",
+    "image": "./products/trenza-negra-1.png?v=2",
     "images": [
-      "/products/trenza-negra-1.png?v=2"
+      "./products/trenza-negra-1.png?v=2"
     ],
     "sizes": [
       "Viste de 42 a 48"
@@ -789,9 +789,9 @@ export const PRODUCTS = [
     "category": "conjuntos",
     "categoryLabel": "Packs Exclusivos",
     "price": 79.9,
-    "image": "/products/pack-zafiro-tropicalia-1.jpeg",
+    "image": "./products/pack-zafiro-tropicalia-1.jpeg",
     "images": [
-      "/products/pack-zafiro-tropicalia-1.jpeg"
+      "./products/pack-zafiro-tropicalia-1.jpeg"
     ],
     "sizes": [
       "Viste de 42 a 48"
@@ -807,9 +807,9 @@ export const PRODUCTS = [
     "category": "accesorios",
     "categoryLabel": "Faldas & Pareos",
     "price": 49.9,
-    "image": "/products/falda-macrame-tierra-1.png",
+    "image": "./products/falda-macrame-tierra-1.png",
     "images": [
-      "/products/falda-macrame-tierra-1.png"
+      "./products/falda-macrame-tierra-1.png"
     ],
     "sizes": [
       "Única"
@@ -825,10 +825,10 @@ export const PRODUCTS = [
     "category": "accesorios",
     "categoryLabel": "Faldas & Pareos",
     "price": 34.9,
-    "image": "/products/falda-trenza-negra-1.png?v=2",
+    "image": "./products/falda-trenza-negra-1.png?v=2",
     "images": [
-      "/products/falda-trenza-negra-1.png?v=2",
-      "/products/falda-trenza-negra-2.png?v=2"
+      "./products/falda-trenza-negra-1.png?v=2",
+      "./products/falda-trenza-negra-2.png?v=2"
     ],
     "sizes": [
       "Viste de 42 a 48"
@@ -844,10 +844,10 @@ export const PRODUCTS = [
     "category": "accesorios",
     "categoryLabel": "Pantalonas & Salidas",
     "price": 29.9,
-    "image": "/products/pantalona-encanto-esmeralda-1.png",
+    "image": "./products/pantalona-encanto-esmeralda-1.png",
     "images": [
-      "/products/pantalona-encanto-esmeralda-1.png",
-      "/products/pantalona-encanto-esmeralda-2.png"
+      "./products/pantalona-encanto-esmeralda-1.png",
+      "./products/pantalona-encanto-esmeralda-2.png"
     ],
     "sizes": [
       "Viste de 42 a 48"
