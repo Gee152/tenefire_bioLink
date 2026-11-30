@@ -140,8 +140,8 @@ export const PRODUCTS = [
   {
     "id": "bikini-fucsia-tropical",
     "name": "Bikini Fucsia Tropical",
-    "category": "bikinis",
-    "categoryLabel": "Bikinis",
+    "category": "edicion-limitada",
+    "categoryLabel": "Colección exclusiva · Edición limitada",
     "price": 42.9,
     "image": "./products/bikini-fucsia-tropical-1.jpg",
     "images": [
@@ -154,7 +154,7 @@ export const PRODUCTS = [
     ],
     "description": "Bikini brasileño en tono fucsia vibrante con copa estructurada con aro, tirantes trenzados y braguita anatómica con detalle lateral. Confección artesanal de lujo.",
     "featured": true,
-    "tag": "Nuevo",
+    "tag": "Edición Limitada",
     "inStock": true
   },
   {
@@ -713,24 +713,6 @@ export const PRODUCTS = [
     "inStock": true
   },
   {
-    "id": "vestido-selva-dorada",
-    "name": "Vestido Selva Dorada",
-    "category": "vestidos",
-    "categoryLabel": "Vestidos",
-    "price": 35.9,
-    "image": "./products/vestido-selva-dorada-1.jpeg",
-    "images": [
-      "./products/vestido-selva-dorada-1.jpeg"
-    ],
-    "sizes": [
-      "Viste de 42 a 48"
-    ],
-    "description": "Vestido corto estampado con motivos de la selva brasileña y detalles dorados sutiles. Fresco y fácil de llevar.",
-    "featured": false,
-    "tag": null,
-    "inStock": true
-  },
-  {
     "id": "conjunto-encanto-del-nordeste",
     "name": "Conjunto Encanto del Nordeste",
     "category": "conjuntos",
@@ -861,39 +843,99 @@ export const PRODUCTS = [
     "inStock": true
   },
   {
-    "id": "bata-aquarela",
-    "name": "Bata Aquarela",
-    "category": "vestidos",
-    "categoryLabel": "Batas & Salidas",
-    "price": 34.9,
-    "image": "./products/bata-aquarela-1.jpeg",
+    "id": "conjunto-completo-ipe-rosa",
+    "name": "Conjunto Completo Ipê Rosa",
+    "category": "conjuntos",
+    "categoryLabel": "Packs Exclusivos",
+    "price": 74.9,
+    "image": "./products/conjunto-completo-ipe-rosa-2.jpeg",
     "images": [
-      "./products/bata-aquarela-1.jpeg"
+      "./products/conjunto-completo-ipe-rosa-2.jpeg",
+      "./products/conjunto-completo-ipe-rosa-3.jpeg",
+      "./products/conjunto-completo-ipe-rosa-1.jpeg"
     ],
     "sizes": [
       "Viste del 38 al 42"
     ],
-    "description": "Bata estampada de tejido ligero y vaporoso con diseño vibrante. Ideal para llevar sobre tu bikini favorito en la playa o resort.",
-    "featured": false,
-    "tag": "Nuevo",
+    "description": "Set completo de tres piezas con pantalón fluido, top y bikini a juego. Una propuesta sofisticada y versátil de la playa al atardecer.",
+    "featured": true,
+    "tag": "Set Completo",
     "inStock": true
   },
   {
-    "id": "biquini-safira-trenzado",
-    "name": "Biquíni Safira",
-    "category": "bikinis",
-    "categoryLabel": "Bikinis",
-    "price": 39.9,
-    "image": "./products/biquini-safira-trenzado-1.jpeg",
+    "id": "vestido-flor-de-sal",
+    "name": "Vestido Flor de Sal",
+    "category": "vestidos",
+    "categoryLabel": "Vestidos",
+    "price": 54.9,
+    "image": "./products/vestido-flor-de-sal-1.jpeg",
     "images": [
-      "./products/biquini-safira-trenzado-1.jpeg"
+      "./products/vestido-flor-de-sal-1.jpeg",
+      "./products/vestido-flor-de-sal-2.jpeg"
     ],
     "sizes": [
       "Viste del 38 al 42"
     ],
-    "description": "Bikini en tono azul marino profundo con delicado trenzado artesanal y corte anatómico brasileño que realza la silueta.",
-    "featured": false,
+    "description": "Vestido de crochet artesanal tejido a mano con delicado detalle de madera natural. Frescura y autenticidad brasileña.",
+    "featured": true,
     "tag": "Artesanal",
+    "inStock": true
+  },
+  {
+    "id": "conjunto-bikini-pareo-macrame",
+    "name": "Conjunto Bikini + Pareo de Macramé",
+    "category": "conjuntos",
+    "categoryLabel": "Conjuntos",
+    "price": 69.9,
+    "image": "./products/conjunto-bikini-pareo-macrame-1.jpeg",
+    "images": [
+      "./products/conjunto-bikini-pareo-macrame-1.jpeg",
+      "./products/bikini-artesanal-solo-1.jpeg"
+    ],
+    "sizes": [
+      "Viste del 38 al 42"
+    ],
+    "description": "Look playero completo compuesto por bikini de corte brasileño y pareo tejido artesanalmente en macramé.",
+    "featured": true,
+    "tag": "100% Hecho a Mano",
+    "inStock": true
+  },
+  {
+    "id": "conjunto-jacaranda",
+    "name": "Conjunto Jacarandá",
+    "category": "conjuntos",
+    "categoryLabel": "Conjuntos",
+    "price": 64.9,
+    "image": "./products/conjunto-jacaranda-1.jpeg",
+    "images": [
+      "./products/conjunto-jacaranda-1.jpeg",
+      "./products/biquini-ebano-1.jpeg"
+    ],
+    "sizes": [
+      "Viste del 38 al 42"
+    ],
+    "description": "Vestido de tul estampado combinado con bikini negro clásico de ajuste perfecto. Sofisticación y contraste irresistible.",
+    "featured": false,
+    "tag": "Glamour",
+    "inStock": true
+  },
+  {
+    "id": "maio-alvorada",
+    "name": "Maiô Alvorada",
+    "category": "bikinis",
+    "categoryLabel": "Bañadores",
+    "price": 39.9,
+    "image": "./products/maio-alvorada-1.jpeg",
+    "images": [
+      "./products/maio-alvorada-1.jpeg",
+      "./products/maio-alvorada-2.jpeg"
+    ],
+    "sizes": [
+      "Viste del 38 al 42"
+    ],
+    "description": "Bañador enterizo de diseño sofisticado con detalles dorados luminosos que realzan la figura con elegancia.",
+    "featured": false,
+    "tag": "Lujo",
     "inStock": true
   },
   {
@@ -917,133 +959,39 @@ export const PRODUCTS = [
     "inStock": true
   },
   {
-    "id": "conjunto-carnauba",
-    "name": "Conjunto Carnaúba",
+    "id": "conjunto-conchas-mar",
+    "name": "Conjunto Conchas del Mar",
     "category": "conjuntos",
     "categoryLabel": "Conjuntos",
     "price": 49.9,
-    "image": "./products/conjunto-carnauba-1.jpeg",
+    "image": "./products/conjunto-conchas-mar-1.jpg",
     "images": [
-      "./products/conjunto-carnauba-1.jpeg",
-      "./products/conjunto-carnauba-2.jpeg",
-      "./products/conjunto-carnauba-3.jpeg"
+      "./products/conjunto-conchas-mar-1.jpg",
+      "./products/conjunto-conchas-mar-2.jpg",
+      "./products/conjunto-conchas-mar-3.jpg"
     ],
     "sizes": [
-      "Única"
+      "Viste del 38 al 44"
     ],
-    "description": "Bikini brasileño combinado con pareo a juego de caída impecable. Versatilidad y estilo tropical para brillar bajo el sol.",
-    "featured": false,
-    "tag": "Conjunto",
-    "inStock": true
-  },
-  {
-    "id": "bikini-artesanal-solo",
-    "name": "Bikini Carnaúba",
-    "category": "bikinis",
-    "categoryLabel": "Bikinis",
-    "price": 34.9,
-    "image": "./products/bikini-artesanal-solo-1.jpeg",
-    "images": [
-      "./products/bikini-artesanal-solo-1.jpeg"
-    ],
-    "sizes": [
-      "Viste del 38 al 42"
-    ],
-    "description": "Bikini brasileño de confección exclusiva con corte anatómico y acabado delicado para un ajuste cómodo y favorecedor.",
-    "featured": false,
+    "description": "Conjunto de bikini cintura alta con top fruncido de lazada frontal y bata estampada a juego con motivos marinos. Frescura y estilo brasileño para destacar en la playa.",
+    "featured": true,
     "tag": "Nuevo",
     "inStock": true
   },
   {
-    "id": "conjunto-bikini-pareo-macrame",
-    "name": "Conjunto Bikini + Pareo de Macramé",
-    "category": "conjuntos",
-    "categoryLabel": "Conjuntos",
-    "price": 69.9,
-    "image": "./products/conjunto-bikini-pareo-macrame-1.jpeg",
-    "images": [
-      "./products/conjunto-bikini-pareo-macrame-1.jpeg",
-      "./products/bikini-artesanal-solo-1.jpeg"
-    ],
-    "sizes": [
-      "Viste del 38 al 42"
-    ],
-    "description": "Look playero completo compuesto por bikini de corte brasileño y pareo tejido artesanalmente en macramé.",
-    "featured": true,
-    "tag": "100% Hecho a Mano",
-    "inStock": true
-  },
-  {
-    "id": "pareo-macrame",
-    "name": "Pareo de Macramé",
-    "category": "accesorios",
-    "categoryLabel": "Faldas & Pareos",
-    "price": 44.9,
-    "image": "./products/pareo-macrame-1.jpeg",
-    "images": [
-      "./products/pareo-macrame-1.jpeg"
-    ],
-    "sizes": [
-      "Viste del 38 al 42"
-    ],
-    "description": "Pareo artesanal tejido a mano en macramé con caída fluida y textura única para elevar cualquier conjunto de baño.",
-    "featured": false,
-    "tag": "Artesanal",
-    "inStock": true
-  },
-  {
-    "id": "conjunto-completo-ipe-rosa",
-    "name": "Conjunto Completo Ipê Rosa",
-    "category": "conjuntos",
-    "categoryLabel": "Packs Exclusivos",
-    "price": 74.9,
-    "image": "./products/conjunto-completo-ipe-rosa-2.jpeg",
-    "images": [
-      "./products/conjunto-completo-ipe-rosa-2.jpeg",
-      "./products/conjunto-completo-ipe-rosa-3.jpeg",
-      "./products/conjunto-completo-ipe-rosa-1.jpeg"
-    ],
-    "sizes": [
-      "Viste del 38 al 42"
-    ],
-    "description": "Set completo de tres piezas con pantalón fluido, top y bikini a juego. Una propuesta sofisticada y versátil de la playa al atardecer.",
-    "featured": true,
-    "tag": "Set Completo",
-    "inStock": true
-  },
-  {
-    "id": "conjunto-ipe-rosa",
-    "name": "Conjunto Ipê Rosa",
-    "category": "conjuntos",
-    "categoryLabel": "Conjuntos",
-    "price": 54.9,
-    "image": "./products/conjunto-ipe-rosa-1.jpeg",
-    "images": [
-      "./products/conjunto-ipe-rosa-1.jpeg"
-    ],
-    "sizes": [
-      "Viste del 38 al 42"
-    ],
-    "description": "Conjunto elegante de pantalón ligero y top coordinado en tono Ipê Rosa con diseño fresco y caída natural.",
-    "imagePosition": "center 40%",
-    "featured": false,
-    "tag": "Nuevo",
-    "inStock": true
-  },
-  {
-    "id": "biquini-espuma",
-    "name": "Biquíni Espuma",
+    "id": "biquini-ebano",
+    "name": "Biquíni Ébano",
     "category": "bikinis",
     "categoryLabel": "Bikinis",
     "price": 29.9,
-    "image": "./products/biquini-espuma-1.jpeg",
+    "image": "./products/biquini-ebano-1.jpeg",
     "images": [
-      "./products/biquini-espuma-1.jpeg"
+      "./products/biquini-ebano-1.jpeg"
     ],
     "sizes": [
       "Viste del 38 al 42"
     ],
-    "description": "Bikini blanco luminoso de corte brasileño minimalista y atemporal. Ideal para resaltar el bronceado con elegancia.",
+    "description": "Bikini negro esencial de corte brasileño favorecedor, confeccionado con tejido suave y elástico de alta calidad.",
     "featured": false,
     "tag": "Atemporal",
     "inStock": true
@@ -1070,114 +1018,79 @@ export const PRODUCTS = [
     "inStock": true
   },
   {
-    "id": "conjunto-jacaranda",
-    "name": "Conjunto Jacarandá",
-    "category": "conjuntos",
-    "categoryLabel": "Conjuntos",
-    "price": 64.9,
-    "image": "./products/conjunto-jacaranda-1.jpeg",
-    "images": [
-      "./products/conjunto-jacaranda-1.jpeg",
-      "./products/biquini-ebano-1.jpeg"
-    ],
-    "sizes": [
-      "Viste del 38 al 42"
-    ],
-    "description": "Vestido de tul estampado combinado con bikini negro clásico de ajuste perfecto. Sofisticación y contraste irresistible.",
-    "featured": false,
-    "tag": "Glamour",
-    "inStock": true
-  },
-  {
-    "id": "vestido-jacaranda",
-    "name": "Vestido Jacarandá",
+    "id": "vestido-ninfa",
+    "name": "Vestido Ninfa",
     "category": "vestidos",
     "categoryLabel": "Vestidos",
-    "price": 44.9,
-    "image": "./products/vestido-jacaranda-1.jpeg",
+    "price": 54.9,
+    "image": "./products/vestido-ninfa-1.jpeg",
     "images": [
-      "./products/vestido-jacaranda-1.jpeg"
+      "./products/vestido-ninfa-1.jpeg",
+      "./products/vestido-ninfa-2.jpeg"
     ],
     "sizes": [
-      "Viste del 38 al 42"
+      "Única"
     ],
-    "description": "Vestido de tul estampado ligero y envolvente con transparencia sutil para lucir en la playa, piscina o beach club.",
-    "featured": false,
-    "tag": "Nuevo",
-    "inStock": true
-  },
-  {
-    "id": "biquini-ebano",
-    "name": "Biquíni Ébano",
-    "category": "bikinis",
-    "categoryLabel": "Bikinis",
-    "price": 29.9,
-    "image": "./products/biquini-ebano-1.jpeg",
-    "images": [
-      "./products/biquini-ebano-1.jpeg"
-    ],
-    "sizes": [
-      "Viste del 38 al 42"
-    ],
-    "description": "Bikini negro esencial de corte brasileño favorecedor, confeccionado con tejido suave y elástico de alta calidad.",
-    "featured": false,
-    "tag": "Atemporal",
-    "inStock": true
-  },
-  {
-    "id": "biquini-nuvem",
-    "name": "Biquíni Nuvem",
-    "category": "bikinis",
-    "categoryLabel": "Bikinis",
-    "price": 29.9,
-    "image": "./products/biquini-nuvem-1.jpeg",
-    "images": [
-      "./products/biquini-nuvem-1.jpeg"
-    ],
-    "sizes": [
-      "Viste del 38 al 42"
-    ],
-    "description": "Bikini blanco puro de diseño limpio y ajuste cómodo, perfecto para combinar con salidas de macramé o crochet.",
-    "featured": false,
-    "tag": "Nuevo",
-    "inStock": true
-  },
-  {
-    "id": "conjunto-vestido-macrame-bambu",
-    "name": "Conjunto Macramé Bambú",
-    "category": "conjuntos",
-    "categoryLabel": "Conjuntos",
-    "price": 79.9,
-    "image": "./products/conjunto-vestido-macrame-bambu-1.jpeg",
-    "images": [
-      "./products/conjunto-vestido-macrame-bambu-1.jpeg",
-      "./products/conjunto-vestido-macrame-bambu-2.jpeg"
-    ],
-    "sizes": [
-      "Viste del 38 al 42"
-    ],
-    "description": "Vestido artesanal de macramé con detalles naturales de bambú acompañado de bikini blanco a juego. Alta artesanía brasileña de lujo.",
+    "description": "Vestido de crochet artesanal con flecos fluidos y espalda abierta escotada para brillar en resorts y atardeceres junto al mar.",
     "featured": true,
     "tag": "100% Hecho a Mano",
     "inStock": true
   },
   {
-    "id": "maio-alvorada",
-    "name": "Maiô Alvorada",
-    "category": "bikinis",
-    "categoryLabel": "Bañadores",
-    "price": 39.9,
-    "image": "./products/maio-alvorada-1.jpeg",
+    "id": "bata-aquarela",
+    "name": "Bata Aquarela",
+    "category": "vestidos",
+    "categoryLabel": "Batas & Salidas",
+    "price": 34.9,
+    "image": "./products/bata-aquarela-1.jpeg",
     "images": [
-      "./products/maio-alvorada-1.jpeg",
-      "./products/maio-alvorada-2.jpeg"
+      "./products/bata-aquarela-1.jpeg"
     ],
     "sizes": [
       "Viste del 38 al 42"
     ],
-    "description": "Bañador enterizo de diseño sofisticado con detalles dorados luminosos que realzan la figura con elegancia.",
+    "description": "Bata estampada de tejido ligero y vaporoso con diseño vibrante. Ideal para llevar sobre tu bikini favorito en la playa o resort.",
     "featured": false,
-    "tag": "Lujo",
+    "tag": "Nuevo",
+    "inStock": true
+  },
+  {
+    "id": "conjunto-ipe-rosa",
+    "name": "Conjunto Ipê Rosa",
+    "category": "conjuntos",
+    "categoryLabel": "Conjuntos",
+    "price": 54.9,
+    "image": "./products/conjunto-ipe-rosa-1.jpeg",
+    "images": [
+      "./products/conjunto-ipe-rosa-1.jpeg"
+    ],
+    "sizes": [
+      "Viste del 38 al 42"
+    ],
+    "description": "Conjunto elegante de pantalón ligero y top coordinado en tono Ipê Rosa con diseño fresco y caída natural.",
+    "imagePosition": "center 40%",
+    "featured": false,
+    "tag": "Nuevo",
+    "inStock": true
+  },
+  {
+    "id": "conjunto-carnauba",
+    "name": "Conjunto Carnaúba",
+    "category": "conjuntos",
+    "categoryLabel": "Conjuntos",
+    "price": 49.9,
+    "image": "./products/conjunto-carnauba-1.jpeg",
+    "images": [
+      "./products/conjunto-carnauba-1.jpeg",
+      "./products/conjunto-carnauba-2.jpeg",
+      "./products/conjunto-carnauba-3.jpeg"
+    ],
+    "sizes": [
+      "Única"
+    ],
+    "description": "Bikini brasileño combinado con pareo a juego de caída impecable. Versatilidad y estilo tropical para brillar bajo el sol.",
+    "featured": false,
+    "tag": "Conjunto",
     "inStock": true
   },
   {
@@ -1200,6 +1113,97 @@ export const PRODUCTS = [
     "inStock": true
   },
   {
+    "id": "conjunto-vestido-macrame-bambu",
+    "name": "Conjunto Macramé Bambú",
+    "category": "conjuntos",
+    "categoryLabel": "Conjuntos",
+    "price": 79.9,
+    "image": "./products/conjunto-vestido-macrame-bambu-1.jpeg",
+    "images": [
+      "./products/conjunto-vestido-macrame-bambu-1.jpeg",
+      "./products/conjunto-vestido-macrame-bambu-2.jpeg"
+    ],
+    "sizes": [
+      "Viste del 38 al 42"
+    ],
+    "description": "Vestido artesanal de macramé con detalles naturales de bambú acompañado de bikini blanco a juego. Alta artesanía brasileña de lujo.",
+    "featured": true,
+    "tag": "100% Hecho a Mano",
+    "inStock": true
+  },
+  {
+    "id": "vestido-jacaranda",
+    "name": "Vestido Jacarandá",
+    "category": "vestidos",
+    "categoryLabel": "Vestidos",
+    "price": 44.9,
+    "image": "./products/vestido-jacaranda-1.jpeg",
+    "images": [
+      "./products/vestido-jacaranda-1.jpeg"
+    ],
+    "sizes": [
+      "Viste del 38 al 42"
+    ],
+    "description": "Vestido de tul estampado ligero y envolvente con transparencia sutil para lucir en la playa, piscina o beach club.",
+    "featured": false,
+    "tag": "Nuevo",
+    "inStock": true
+  },
+  {
+    "id": "biquini-safira-trenzado",
+    "name": "Biquíni Safira",
+    "category": "bikinis",
+    "categoryLabel": "Bikinis",
+    "price": 39.9,
+    "image": "./products/biquini-safira-trenzado-1.jpeg",
+    "images": [
+      "./products/biquini-safira-trenzado-1.jpeg"
+    ],
+    "sizes": [
+      "Viste del 38 al 42"
+    ],
+    "description": "Bikini en tono azul marino profundo con delicado trenzado artesanal y corte anatómico brasileño que realza la silueta.",
+    "featured": false,
+    "tag": "Artesanal",
+    "inStock": true
+  },
+  {
+    "id": "biquini-espuma",
+    "name": "Biquíni Espuma",
+    "category": "bikinis",
+    "categoryLabel": "Bikinis",
+    "price": 29.9,
+    "image": "./products/biquini-espuma-1.jpeg",
+    "images": [
+      "./products/biquini-espuma-1.jpeg"
+    ],
+    "sizes": [
+      "Viste del 38 al 42"
+    ],
+    "description": "Bikini blanco luminoso de corte brasileño minimalista y atemporal. Ideal para resaltar el bronceado con elegancia.",
+    "featured": false,
+    "tag": "Atemporal",
+    "inStock": true
+  },
+  {
+    "id": "pareo-macrame",
+    "name": "Pareo de Macramé",
+    "category": "accesorios",
+    "categoryLabel": "Faldas & Pareos",
+    "price": 44.9,
+    "image": "./products/pareo-macrame-1.jpeg",
+    "images": [
+      "./products/pareo-macrame-1.jpeg"
+    ],
+    "sizes": [
+      "Viste del 38 al 42"
+    ],
+    "description": "Pareo artesanal tejido a mano en macramé con caída fluida y textura única para elevar cualquier conjunto de baño.",
+    "featured": false,
+    "tag": "Artesanal",
+    "inStock": true
+  },
+  {
     "id": "pantalon-luar",
     "name": "Pantalón Luar",
     "category": "accesorios",
@@ -1218,41 +1222,39 @@ export const PRODUCTS = [
     "inStock": true
   },
   {
-    "id": "vestido-flor-de-sal",
-    "name": "Vestido Flor de Sal",
-    "category": "vestidos",
-    "categoryLabel": "Vestidos",
-    "price": 54.9,
-    "image": "./products/vestido-flor-de-sal-1.jpeg",
+    "id": "biquini-nuvem",
+    "name": "Biquíni Nuvem",
+    "category": "bikinis",
+    "categoryLabel": "Bikinis",
+    "price": 29.9,
+    "image": "./products/biquini-nuvem-1.jpeg",
     "images": [
-      "./products/vestido-flor-de-sal-1.jpeg",
-      "./products/vestido-flor-de-sal-2.jpeg"
+      "./products/biquini-nuvem-1.jpeg"
     ],
     "sizes": [
       "Viste del 38 al 42"
     ],
-    "description": "Vestido de crochet artesanal tejido a mano con delicado detalle de madera natural. Frescura y autenticidad brasileña.",
-    "featured": true,
-    "tag": "Artesanal",
+    "description": "Bikini blanco puro de diseño limpio y ajuste cómodo, perfecto para combinar con salidas de macramé o crochet.",
+    "featured": false,
+    "tag": "Nuevo",
     "inStock": true
   },
   {
-    "id": "vestido-ninfa",
-    "name": "Vestido Ninfa",
-    "category": "vestidos",
-    "categoryLabel": "Vestidos",
-    "price": 54.9,
-    "image": "./products/vestido-ninfa-1.jpeg",
+    "id": "bikini-artesanal-solo",
+    "name": "Bikini Carnaúba",
+    "category": "bikinis",
+    "categoryLabel": "Bikinis",
+    "price": 34.9,
+    "image": "./products/bikini-artesanal-solo-1.jpeg",
     "images": [
-      "./products/vestido-ninfa-1.jpeg",
-      "./products/vestido-ninfa-2.jpeg"
+      "./products/bikini-artesanal-solo-1.jpeg"
     ],
     "sizes": [
-      "Única"
+      "Viste del 38 al 42"
     ],
-    "description": "Vestido de crochet artesanal con flecos fluidos y espalda abierta escotada para brillar en resorts y atardeceres junto al mar.",
-    "featured": true,
-    "tag": "100% Hecho a Mano",
+    "description": "Bikini brasileño de confección exclusiva con corte anatómico y acabado delicado para un ajuste cómodo y favorecedor.",
+    "featured": false,
+    "tag": "Nuevo",
     "inStock": true
   }
 ];
