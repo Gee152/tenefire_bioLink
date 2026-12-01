@@ -193,13 +193,13 @@ export default function StoreBioLink({ onNavigateToStore }) {
     },
     {
       id: 'envios-tenerife',
-      name: 'Envíos Tenerife, Canarias y Europa',
+      name: 'Envío a todas Islas Canarias y península',
       actionText: 'Entrega rápida 24/72h con empaque prémium',
       badgeColor: 'emerald',
       icon: Truck,
       isExternal: true,
       href: getWhatsAppUrl(
-        '¡Hola! Me gustaría consultar cómo funcionan los envíos en Tenerife, Islas Canarias o Europa.'
+        '¡Hola! Me gustaría consultar cómo funcionan los envíos a todas Islas Canarias y península.'
       ),
     },
   ];

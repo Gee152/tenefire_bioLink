@@ -41,8 +41,8 @@ export default function StoreCategories({ onSelectCategory }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Cabeçalho da Seção com Efeito SlideDown ao Deslizar */}
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-16 space-y-3">
-          <span className="reveal-slidedown inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-[0.25em] text-[#C59D5F] font-display">
-            <Sparkles size={14} /> Explorar Estilos Tenerife Beach
+          <span className="reveal-slidedown inline-flex items-center justify-center gap-1.5 text-xs font-black uppercase tracking-[0.25em] text-[#C59D5F] font-display">
+            <Sparkles size={14} className="shrink-0" /> Explorar estilos en Tenerife Beach
           </span>
           <h2 className="reveal-slidedown delay-100 font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#062B21]">
             Nuestras Categorías de Lujo

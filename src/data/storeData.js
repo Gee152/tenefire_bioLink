@@ -18,12 +18,12 @@ export const STORE_CONFIG = {
     "🌴 TENERIFEBEACH",
     "🇧🇷 Moda playa brasileña, piezas exclusivas.",
     "📍 Tienda online en Tenerife.",
-    "📦 Envío a todas las Islas Canarias 🇮🇨 y Europa",
+    "📦 Envío a todas Islas Canarias 🇮🇨 y península",
   ],
-  bioText: "Moda playa brasileña, piezas exclusivas. Tienda online en Tenerife con envío a todas las Islas Canarias 🇮🇨 y Europa.",
+  bioText: "Moda playa brasileña, piezas exclusivas. Tienda online en Tenerife con envío a todas Islas Canarias 🇮🇨 y península.",
   location: "Tenerife, Islas Canarias 🇮🇨",
-  shippingInfo: "Envío a todas las Islas Canarias 🇮🇨 y España 🇪🇸",
-  announcement: "🌴 Tienda Online en Tenerife • Envíos a todas las Islas Canarias 🇮🇨 y España 🇪🇸 • Piezas Exclusivas Hechas a Mano ✨",
+  shippingInfo: "Envío a todas Islas Canarias 🇮🇨 y península",
+  announcement: "🌴 Tienda Online en Tenerife • Envío a todas Islas Canarias 🇮🇨 y península • Piezas Exclusivas Hechas a Mano ✨",
   logo: "./logo-tenerife-beach.png",
   instagram: "@tenerife_beach",
   instagramUrl: "https://www.instagram.com/tenerife_beach/",
@@ -1263,8 +1263,8 @@ export const PRODUCTS = [
 export const TRUST_PILLARS = [
   {
     icon: "Truck",
-    title: "Envío a Canarias 🇮🇨 y Europa",
-    description: "Envíos directos y seguros a todas las Islas Canarias (Tenerife, Gran Canaria, etc.) y península/Europa.",
+    title: "Envío a todas Islas Canarias 🇮🇨 y península",
+    description: "Envíos directos y seguros a todas Islas Canarias (Tenerife, Gran Canaria, etc.) y península.",
   },
   {
     icon: "Sparkles",
@@ -1286,7 +1286,7 @@ export const TRUST_PILLARS = [
 export const TESTIMONIALS = [
   {
     id: 1,
-    name: "Elena M.",
+    name: "Maria",
     city: "Santa Cruz de Tenerife",
     rating: 5,
     comment: "El Bañador Diosa Macramé y el Pareô Encanto Nordestino superaron todas mis expectativas. El envío dentro de Tenerife llegó rapidísimo. La confección y el calce brasileño son inigualables.",
@@ -1307,6 +1307,14 @@ export const TESTIMONIALS = [
     rating: 5,
     comment: "Compré el Vestido Atardecer y la Bata Riviera Pink para mis vacaciones en Canarias y fue un acierto total. Se nota la exclusividad de las piezas hechas a mano.",
     product: "Vestido Atardecer Naranja",
+  },
+  {
+    id: 4,
+    name: "Clienta Verificada",
+    city: "Fuerteventura, Islas Canarias",
+    rating: 5,
+    comment: "Maravillosa calidad resistente, fue de vacaciones a Fuerteventura. Impresionante calidad el bolso, sin duda el bikini y la falda de tul quedan espectaculares en el cuerpo; volverá a comprar otros más por la calidad ofrecida y el precio. Compra maravillosa, ¡un nota 10!",
+    product: "Bolsa de Palha & Tul",
   },
 ];
 
@@ -1335,7 +1343,7 @@ export const generateWhatsAppOrderUrl = (cartItems, customNotes = '') => {
     itemsText,
     '',
     `💰 *Total estimado: ${formatPrice(subtotal)}*`,
-    `📍 *Envío a coordinar (Islas Canarias 🇮🇨 / Europa)*`,
+    `📍 *Envío a coordinar (Islas Canarias 🇮🇨 / península)*`,
     customNotes ? `📝 *Nota:* ${customNotes}` : '',
     '',
     `¿Podrían confirmarme disponibilidad para coordinar pago y entrega? ¡Muchas gracias!`,

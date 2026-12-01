@@ -1,12 +1,33 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, ShoppingBag, MessageCircle, Instagram, Sparkles, Home, Layers } from 'lucide-react';
+import { Menu, X, ShoppingBag, ShoppingCart, MessageCircle, Instagram, Sparkles, Search, User } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
-import { STORE_CONFIG, CATEGORIES } from '../../data/storeData';
+import { STORE_CONFIG, PRODUCTS, formatPrice } from '../../data/storeData';
+
+const MENU_ITEMS = [
+  { id: 'bikinis', label: 'Bikinis', shortLabel: 'Bikinis' },
+  { id: 'banadores', label: 'Bañadores', shortLabel: 'Bañadores' },
+  { id: 'curvy', label: 'Colección Curvy', shortLabel: 'Curvy' },
+  { id: 'accesorios', label: 'Accesorios', shortLabel: 'Accesorios' },
+  { id: 'bolsos', label: 'Colección Bolsos Artesanales', shortLabel: 'Bolsos' },
+  { id: 'trajes-casuales', label: 'Trajes Casuales', shortLabel: 'Trajes Casuales' },
+];
 
 export default function StoreHeader({ activeCategory, onSelectCategory }) {
   const { totalItems, openCart } = useCart();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const searchResults = searchQuery.trim()
+    ? PRODUCTS.filter((p) => {
+        const q = searchQuery.toLowerCase();
+        return (
+          p.name.toLowerCase().includes(q) ||
+          (p.categoryLabel && p.categoryLabel.toLowerCase().includes(q))
+        );
+      }).slice(0, 6)
+    : [];
 
   useEffect(() => {
     const handleScroll = () => {
@@ -42,6 +63,148 @@ export default function StoreHeader({ activeCategory, onSelectCategory }) {
 
   return (
     <>
+      {/* 0. TOPO MOBILE: Header editorial limpo (Menu + Tenerife Beach + Busca, Carrinho, Perfil) */}
+      <header className="lg:hidden sticky top-0 z-40 w-full bg-[#FBF9F5]/95 backdrop-blur-md border-b border-[#C59D5F]/25 shadow-sm">
+        <div className="px-3 sm:px-4 h-14 flex items-center justify-between gap-2">
+          {/* Esquerda: Menu Hambúrguer + Wordmark Tenerife Beach */}
+          <div className="flex items-center gap-2.5 min-w-0">
+            <button
+              onClick={() => setIsMobileMenuOpen((v) => !v)}
+              className="p-1.5 -ml-1 text-[#062B21] hover:text-[#C59D5F] transition-colors cursor-pointer"
+              aria-label="Abrir menú"
+            >
+              {isMobileMenuOpen ? <X size={22} strokeWidth={1.75} /> : <Menu size={22} strokeWidth={1.75} />}
+            </button>
+
+            <a
+              href="./"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToTop();
+              }}
+              className="flex items-baseline gap-1 text-[#062B21] select-none truncate"
+              aria-label={STORE_CONFIG.name}
+            >
+              <span className="font-display text-base sm:text-lg font-medium tracking-[0.18em] uppercase">
+                Tenerife
+              </span>
+              <span className="font-script text-2xl sm:text-[26px] leading-none text-[#062B21]">
+                Beach
+              </span>
+            </a>
+          </div>
+
+          {/* Direita: Busca, Carrinho com badge e Perfil (BioLink) */}
+          <div className="flex items-center gap-3 shrink-0">
+            <button
+              onClick={() => setIsSearchOpen((v) => !v)}
+              className="p-1.5 text-[#062B21] hover:text-[#C59D5F] transition-colors cursor-pointer"
+              aria-label="Buscar productos"
+            >
+              <Search size={20} strokeWidth={1.75} />
+            </button>
+
+            <button
+              onClick={openCart}
+              className="relative p-1.5 text-[#062B21] hover:text-[#C59D5F] transition-colors cursor-pointer"
+              aria-label="Abrir carrito"
+            >
+              <ShoppingCart size={20} strokeWidth={1.75} />
+              <span className="absolute -top-0.5 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-gradient-to-r from-[#C59D5F] to-[#DFC082] text-[#042921] text-[10px] font-black flex items-center justify-center shadow-sm">
+                {totalItems}
+              </span>
+            </button>
+
+            <button
+              onClick={() => {
+                window.location.hash = '#biolink';
+              }}
+              className="p-1.5 text-[#062B21] hover:text-[#C59D5F] transition-colors cursor-pointer"
+              aria-label="Ver perfil y enlaces"
+            >
+              <User size={20} strokeWidth={1.75} />
+            </button>
+          </div>
+        </div>
+
+        {/* Barra de Busca Rápida Expansível */}
+        {isSearchOpen && (
+          <div className="px-3 pb-3 pt-1 border-t border-[#C59D5F]/15 bg-[#FBF9F5]">
+            <div className="relative">
+              <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#062B21]/50" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Buscar bikinis, vestidos, conjuntos..."
+                autoFocus
+                className="w-full pl-9 pr-8 py-2 rounded-full bg-white border border-[#C59D5F]/40 text-xs text-[#062B21] placeholder:text-[#062B21]/45 focus:outline-none focus:border-[#042921]"
+              />
+              {searchQuery && (
+                <button
+                  onClick={() => setSearchQuery('')}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#062B21]/50 hover:text-[#062B21]"
+                  aria-label="Limpiar búsqueda"
+                >
+                  <X size={14} />
+                </button>
+              )}
+            </div>
+
+            {searchResults.length > 0 && (
+              <div className="mt-2 bg-white rounded-2xl border border-[#C59D5F]/30 shadow-lg divide-y divide-[#C59D5F]/15 max-h-60 overflow-y-auto">
+                {searchResults.map((item) => (
+                  <button
+                    key={item.id}
+                    onClick={() => {
+                      setIsSearchOpen(false);
+                      setSearchQuery('');
+                      handleNavClick(item.category);
+                    }}
+                    className="w-full flex items-center gap-3 p-2.5 text-left hover:bg-[#FBF9F5] transition-colors cursor-pointer"
+                  >
+                    <img
+                      src={item.image}
+                      alt={item.name}
+                      className="w-10 h-10 rounded-lg object-cover shrink-0 border border-[#C59D5F]/25"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <p className="text-xs font-bold text-[#062B21] truncate font-display">{item.name}</p>
+                      <p className="text-[11px] text-[#C59D5F] font-semibold">{formatPrice(item.price)}</p>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Menu Expansível Inline no Mobile (empurra o conteúdo para baixo conforme modelo) */}
+        {isMobileMenuOpen && (
+          <nav className="border-t border-[#C59D5F]/20 bg-[#FBF9F5] px-5 py-2 divide-y divide-[#C59D5F]/20 animate-fadeIn">
+            <button
+              onClick={scrollToTop}
+              className="w-full text-left py-3.5 text-sm font-medium text-[#C59D5F] hover:text-[#062B21] transition-colors cursor-pointer"
+            >
+              Inicio
+            </button>
+            {MENU_ITEMS.map((item) => (
+              <button
+                key={item.id}
+                onClick={() => handleNavClick(item.id)}
+                className={`w-full text-left py-3.5 text-sm font-medium transition-colors cursor-pointer ${
+                  activeCategory === item.id
+                    ? 'text-[#C59D5F] font-semibold'
+                    : 'text-[#062B21] hover:text-[#C59D5F]'
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
+          </nav>
+        )}
+      </header>
+
       {/* 1. TOPO: Barra de Anúncio e Top Header (Oculto no mobile, visível a partir de lg:) */}
       <header className="hidden lg:block sticky top-0 z-40 w-full transition-all duration-300">
         {/* Barra de Anúncio de Luxo */}
@@ -96,17 +259,17 @@ export default function StoreHeader({ activeCategory, onSelectCategory }) {
                 Colección
               </button>
 
-              {CATEGORIES.filter((c) => c.id !== 'todos').map((cat) => (
+              {MENU_ITEMS.map((item) => (
                 <button
-                  key={cat.id}
-                  onClick={() => handleNavClick(cat.id)}
+                  key={item.id}
+                  onClick={() => handleNavClick(item.id)}
                   className={`inline-flex items-center justify-center h-10 px-3 xl:px-3.5 rounded-full text-xs font-bold tracking-wider uppercase transition-all duration-200 cursor-pointer whitespace-nowrap ${
-                    activeCategory === cat.id
+                    activeCategory === item.id
                       ? 'bg-gradient-to-r from-[#C59D5F] to-[#DFC082] text-[#042921] shadow-md shadow-[#C59D5F]/30 scale-105'
                       : 'text-[#FBF9F5]/90 hover:text-[#E5C378] hover:bg-white/10'
                   }`}
                 >
-                  {cat.name.split('&')[0].trim()}
+                  {item.shortLabel}
                 </button>
               ))}
 
@@ -168,151 +331,6 @@ export default function StoreHeader({ activeCategory, onSelectCategory }) {
           </div>
         </nav>
       </header>
-
-      {/* 2. MENU GAVETA MOBILE (Slide-up Bottom Drawer quando clica em Menú) */}
-      {isMobileMenuOpen && (
-        <div
-          className="lg:hidden fixed inset-0 z-50 bg-[#031E17]/85 backdrop-blur-sm flex flex-col justify-end animate-fadeIn"
-          onClick={() => setIsMobileMenuOpen(false)}
-        >
-          <div
-            className="bg-[#072E23] border-t-2 border-[#C59D5F] rounded-t-3xl p-5 pb-24 shadow-2xl space-y-4 max-h-[80vh] overflow-y-auto animate-slideUp"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between border-b border-[#C59D5F]/20 pb-3">
-              <span className="font-display text-sm font-bold uppercase tracking-wider text-[#E5C378] flex items-center gap-2">
-                <Sparkles size={15} className="text-[#C59D5F]" />
-                Explorar Colecciones
-              </span>
-              <button
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="p-1.5 rounded-full bg-white/10 text-[#E5C378] hover:text-white"
-                aria-label="Cerrar menú"
-              >
-                <X size={18} />
-              </button>
-            </div>
-
-            <div className="grid grid-cols-2 gap-2.5">
-              <button
-                onClick={() => handleNavClick('todos')}
-                className={`text-left px-3.5 py-3 rounded-2xl text-xs font-bold uppercase transition-all ${
-                  activeCategory === 'todos' || !activeCategory
-                    ? 'bg-gradient-to-r from-[#C59D5F] to-[#DFC082] text-[#042921] shadow-md'
-                    : 'bg-white/10 text-white hover:bg-white/15'
-                }`}
-              >
-                Todos los Modelos
-              </button>
-              {CATEGORIES.filter((c) => c.id !== 'todos').map((cat) => (
-                <button
-                  key={cat.id}
-                  onClick={() => handleNavClick(cat.id)}
-                  className={`text-left px-3.5 py-3 rounded-2xl text-xs font-bold uppercase transition-all ${
-                    activeCategory === cat.id
-                      ? 'bg-gradient-to-r from-[#C59D5F] to-[#DFC082] text-[#042921] shadow-md'
-                      : 'bg-white/10 text-white hover:bg-white/15'
-                  }`}
-                >
-                  {cat.name}
-                </button>
-              ))}
-            </div>
-
-            <div className="pt-3 border-t border-[#C59D5F]/20 flex flex-col gap-2">
-              <button
-                onClick={() => scrollToSection('testimonios')}
-                className="text-left px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-200 hover:text-[#E5C378] bg-white/5"
-              >
-                ★ Opiniones de Clientas
-              </button>
-              <button
-                onClick={() => scrollToSection('contacto')}
-                className="text-left px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-200 hover:text-[#E5C378] bg-white/5"
-              >
-                📍 Envíos y Atención Tenerife Beach
-              </button>
-              <a
-                href={STORE_CONFIG.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-bold text-[#E5C378] bg-white/5 hover:bg-white/10"
-              >
-                <Instagram size={14} />
-                <span>Instagram @tenerife_beach</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* 3. BARRA DE NAVEGAÇÃO INFERIOR NO MOBILE */}
-      <div
-        className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-[#042921] border-t border-[#C59D5F]/35 shadow-[0_-4px_25px_rgba(0,0,0,0.5)] select-none"
-        style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
-      >
-        <div className="grid grid-cols-4 h-16 max-w-md mx-auto items-center px-2">
-          {/* 1. Menú / Categorias */}
-          <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className={`flex flex-col items-center justify-center h-full transition-colors ${
-              isMobileMenuOpen ? 'text-[#E5C378]' : 'text-slate-300 hover:text-[#E5C378]'
-            }`}
-            aria-label="Abrir menú de categorías"
-          >
-            {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
-            <span className="text-[10px] font-display uppercase tracking-wider font-bold mt-1">
-              Menú
-            </span>
-          </button>
-
-          {/* 2. Colección */}
-          <button
-            onClick={() => {
-              const el = document.getElementById('coleccion');
-              if (el) el.scrollIntoView({ behavior: 'smooth' });
-            }}
-            className="flex flex-col items-center justify-center h-full text-slate-300 hover:text-[#E5C378] transition-colors"
-            aria-label="Ver colección"
-          >
-            <Sparkles size={19} className="text-[#C59D5F]" />
-            <span className="text-[10px] font-display uppercase tracking-wider font-bold mt-1">
-              Colección
-            </span>
-          </button>
-
-          {/* 3. Inicio */}
-          <button
-            onClick={scrollToTop}
-            className="flex flex-col items-center justify-center h-full text-slate-300 hover:text-[#E5C378] transition-colors cursor-pointer group"
-            aria-label="Volver al inicio"
-          >
-            <Home size={20} className="text-[#C59D5F] group-hover:scale-110 transition-transform" />
-            <span className="text-[10px] font-display uppercase tracking-wider font-bold text-[#E5C378] mt-1">
-              Inicio
-            </span>
-          </button>
-
-          {/* 4. Carrito de Compras */}
-          <button
-            onClick={openCart}
-            className="flex flex-col items-center justify-center h-full text-slate-300 hover:text-[#E5C378] transition-colors relative"
-            aria-label="Abrir carrito"
-          >
-            <div className="relative">
-              <ShoppingBag size={20} />
-              {totalItems > 0 && (
-                <span className="absolute -top-1.5 -right-2 bg-gradient-to-r from-[#C59D5F] to-[#DFC082] text-[#042921] text-[9px] font-black w-4 h-4 rounded-full flex items-center justify-center shadow-sm">
-                  {totalItems}
-                </span>
-              )}
-            </div>
-            <span className="text-[10px] font-display uppercase tracking-wider font-bold mt-1">
-              Carrito
-            </span>
-          </button>
-        </div>
-      </div>
     </>
   );
 }

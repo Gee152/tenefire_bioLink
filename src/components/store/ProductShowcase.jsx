@@ -7,8 +7,36 @@ import ProductModal from './ProductModal';
 const SHOWCASE_FILTERS = [
   { id: 'edicion-limitada', name: 'Colección exclusiva · Edición limitada' },
   { id: 'todos', name: 'Colección' },
-  { id: 'festival', name: 'Festival' },
+  // { id: 'festival', name: 'Festival' },
 ];
+
+const EXTRA_FILTER_LABELS = {
+  banadores: 'Bañadores',
+  curvy: 'Colección Curvy',
+  bolsos: 'Colección Bolsos Artesanales',
+  'trajes-casuales': 'Trajes Casuales',
+};
+
+const filterProductByCategory = (product, activeCategory) => {
+  if (!activeCategory || activeCategory === 'todos' || activeCategory === 'coleccion') return true;
+  if (activeCategory === 'banadores') {
+    const name = product.name.toLowerCase();
+    return product.categoryLabel === 'Bañadores' || name.includes('bañador') || name.includes('maiô');
+  }
+  if (activeCategory === 'curvy') {
+    return (
+      product.tag === 'Curvy Fit' ||
+      (product.sizes && product.sizes.some((s) => s.includes('42 a 48') || s.includes('38 al 44')))
+    );
+  }
+  if (activeCategory === 'bolsos') {
+    return product.category === 'bolsos' || product.name.toLowerCase().includes('bols');
+  }
+  if (activeCategory === 'trajes-casuales') {
+    return product.category === 'vestidos' || product.category === 'conjuntos';
+  }
+  return product.category === activeCategory;
+};
 
 export default function ProductShowcase({ activeCategory, onSelectCategory }) {
   const { addToCart } = useCart();
@@ -41,13 +69,12 @@ export default function ProductShowcase({ activeCategory, onSelectCategory }) {
     ? 'Festival'
     : isEdicionLimitadaActive
     ? 'Colección exclusiva · Edición limitada'
-    : CATEGORIES.find((c) => c.id === activeCategory && c.id !== 'todos')?.name || 'Colección';
+    : EXTRA_FILTER_LABELS[activeCategory] ||
+      CATEGORIES.find((c) => c.id === activeCategory && c.id !== 'todos')?.name ||
+      'Colección';
 
   // Filtragem dos produtos
-  const filteredProducts =
-    activeCategory && activeCategory !== 'todos' && activeCategory !== 'coleccion'
-      ? PRODUCTS.filter((p) => p.category === activeCategory)
-      : PRODUCTS;
+  const filteredProducts = PRODUCTS.filter((p) => filterProductByCategory(p, activeCategory));
 
   // Atualiza o slide ativo conforme o usuário desliza com o dedo
   const handleScroll = () => {
@@ -101,19 +128,6 @@ export default function ProductShowcase({ activeCategory, onSelectCategory }) {
   return (
     <section id="coleccion" className="py-12 sm:py-24 bg-[#FBF9F5] relative scroll-mt-2 lg:scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Cabeçalho da Seção com Efeito SlideDown ao Rolar */}
-        <div className="text-center max-w-3xl mx-auto mb-6 sm:mb-14 space-y-2.5 sm:space-y-3">
-          <span className="reveal-slidedown inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-[0.25em] text-[#C59D5F] font-display">
-            <Sparkles size={14} /> Moda Playa de Lujo en Tenerife
-          </span>
-          <h2 className="reveal-slidedown delay-100 font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#062B21]">
-            Bikinis y Trajes de Baño Exclusivos
-          </h2>
-          <p className="reveal-slidedown delay-200 text-sm sm:text-base text-[#062B21]/75 leading-relaxed font-sans">
-            Piezas de baño de diseño brasileño confeccionadas a mano con macramé, pedrería y tejidos prémium. Envíos express a todas las Islas Canarias y España.
-          </p>
-        </div>
-
         {/* Abas de Filtros no Desktop (Colección & Festival) */}
         <div className="reveal-slidedown delay-150 hidden md:flex items-center justify-center gap-3 flex-wrap mb-10 sm:mb-14">
           {SHOWCASE_FILTERS.map((filter) => {
@@ -175,10 +189,10 @@ export default function ProductShowcase({ activeCategory, onSelectCategory }) {
                 Edición Limitada · Tenerife Beach
               </span>
               <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#062B21]">
-                Colección Festival · Próximamente
+                Próximamente · Nuevas Piezas
               </h3>
               <p className="text-sm text-[#062B21]/75 leading-relaxed font-sans max-w-md mx-auto">
-                Estamos confeccionando piezas exclusivas para la temporada de festivales y eventos de verano. ¡Muy pronto disponibles!
+                Estamos confeccionando nuevas piezas exclusivas artesanales para esta categoría. ¡Muy pronto disponibles!
               </p>
             </div>
             <button
