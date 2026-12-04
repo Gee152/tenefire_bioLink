@@ -45,15 +45,17 @@ export default function StoreHero({ onViewCollection }) {
         }}
       >
         <div className="space-y-0 max-w-3xl lg:-translate-y-[40%]">
-          {/* Logo Oficial no Topo do Hero (Mobile, Tablet e Desktop, +25%) */}
-          <div className="flex justify-center">
-            <div className="w-[200px] h-[200px] sm:w-[220px] sm:h-[220px] lg:w-[260px] lg:h-[260px] rounded-full overflow-hidden border-[3px] border-[#C59D5F] shadow-2xl shadow-black/80 bg-[#042921] hover:scale-105 transition-transform duration-300">
-              <img
-                src="./logo-tenerife-beach-circle.png"
-                alt={STORE_CONFIG.name}
-                className="w-full h-full object-cover"
-              />
-            </div>
+          {/* Texto Editorial em Brittany Signature (substituindo a logo) */}
+          <div className="flex flex-col items-center justify-center text-center select-none px-2">
+            <h1
+              className="text-white text-5xl sm:text-7xl lg:text-9xl font-normal leading-tight drop-shadow-[0_4px_18px_rgba(0,0,0,0.65)]"
+              style={{ fontFamily: "'Brittany Signature', 'Allura', cursive" }}
+            >
+              Tenerife Beach
+            </h1>
+            <p className="mt-2 text-white/95 font-display text-xs sm:text-sm uppercase tracking-[0.35em] drop-shadow-[0_2px_8px_rgba(0,0,0,0.75)]">
+              Moda Brasileña
+            </p>
           </div>
         </div>
       </div>
