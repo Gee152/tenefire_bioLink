@@ -7,6 +7,8 @@ import ProductModal from './ProductModal';
 const SHOWCASE_FILTERS = [
   { id: 'edicion-limitada', name: 'Colección exclusiva · Edición limitada' },
   { id: 'todos', name: 'Colección' },
+  { id: 'conjuntos', name: 'Conjuntos' },
+  { id: 'bikinis', name: 'Bikinis' },
   // { id: 'festival', name: 'Festival' },
 ];
 

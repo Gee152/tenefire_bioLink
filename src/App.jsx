@@ -6,7 +6,6 @@ import StoreTrustBar from './components/store/StoreTrustBar';
 import StoreCategories from './components/store/StoreCategories';
 import ProductShowcase from './components/store/ProductShowcase';
 import StoreTestimonials from './components/store/StoreTestimonials';
-import StoreNewsletter from './components/store/StoreNewsletter';
 import StoreVipNewsletter from './components/store/StoreVipNewsletter';
 import StoreFooter from './components/store/StoreFooter';
 import CartDrawer from './components/store/CartDrawer';
@@ -145,10 +144,7 @@ export default function App() {
         {/* 6. Prova Social e Depoimentos de Clientas Reais */}
         <StoreTestimonials />
 
-        {/* 7. Narrativa Artesanal da Fundadora */}
-        <StoreNewsletter />
-
-        {/* 7b. Captura de E-mail para Novedades */}
+        {/* 7. Captura de E-mail para Novedades */}
         <StoreVipNewsletter />
 
         {/* 8. Rodapé Institucional com Narrativa Artesanal */}
