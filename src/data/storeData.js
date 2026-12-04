@@ -1289,7 +1289,7 @@ export const TESTIMONIALS = [
     name: "Maria",
     city: "Santa Cruz de Tenerife",
     rating: 5,
-    comment: "Maravillosa calidad resistente, fue de vacaciones a Fuerteventura. Impresionante calidad el bolso, sin duda el bikini y la falda de tul quedan espectaculares en el cuerpo; volverá a comprar otros más por la calidad ofrecida y el precio. Compra maravillosa, ¡un nota 10!",
+    comment: "maravillosa calidad resistente fue dé vacaciones a Fuerteventura impresionante calidad el bolso sí duda bikini y falda tule que le hay quedado espectacular en el cuerpo que volverá comprar otros mas por calidad ofrecido que le daría otro a cambió que cada ano oferecemos cambio dando o que disfrutado del verano pasado por otro novo sí que tenga que pagar nada ela diçe claramente que por nada . entregaría o que usado para cambió que realizado una comprá maravillosa que ya quiere otros mas y o precio y la cantidad espectacular que da un nota 10",
     product: "Bañador Diosa Macramé",
   }
 ];
