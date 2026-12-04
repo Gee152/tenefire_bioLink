@@ -107,6 +107,26 @@ export default function ProductShowcase({ activeCategory, onSelectCategory }) {
     }
   }, [activeCategory]);
 
+  // Auto-play no carrossel mobile a cada 20 segundos (independente do filtro)
+  useEffect(() => {
+    if (filteredProducts.length <= 1) return undefined;
+    const interval = setInterval(() => {
+      if (typeof window === 'undefined' || window.innerWidth >= 640 || !scrollRef.current) return;
+      setActiveSlide((prev) => {
+        const nextIdx = (prev + 1) % filteredProducts.length;
+        const container = scrollRef.current;
+        const card = container.children[nextIdx];
+        if (card) {
+          const targetLeft = card.offsetLeft - (container.clientWidth - card.offsetWidth) / 2;
+          container.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+        }
+        return nextIdx;
+      });
+    }, 20000);
+
+    return () => clearInterval(interval);
+  }, [filteredProducts.length, activeCategory]);
+
   const handleSizeSelect = (productId, size, e) => {
     e.stopPropagation();
     setSelectedSizesByProduct((prev) => ({
