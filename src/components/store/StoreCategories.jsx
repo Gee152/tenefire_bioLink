@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { ArrowRight, Sparkles } from 'lucide-react';
 import { CATEGORIES } from '../../data/storeData';
 
@@ -35,6 +35,25 @@ export default function StoreCategories({ onSelectCategory }) {
       }
     }
   };
+
+  // Auto-play no carrossel mobile a cada 15 segundos
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (typeof window === 'undefined' || window.innerWidth >= 640 || !scrollRef.current) return;
+      setActiveSlide((prev) => {
+        const nextIdx = (prev + 1) % categoriesToShow.length;
+        const container = scrollRef.current;
+        const card = container.children[nextIdx];
+        if (card) {
+          const targetLeft = card.offsetLeft - (container.clientWidth - card.offsetWidth) / 2;
+          container.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+        }
+        return nextIdx;
+      });
+    }, 15000);
+
+    return () => clearInterval(interval);
+  }, [categoriesToShow.length]);
 
   return (
     <section className="py-16 sm:py-20 bg-[#F4F0E8]/70 border-b border-[#C59D5F]/20 overflow-hidden">
