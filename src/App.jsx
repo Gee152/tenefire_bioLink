@@ -8,7 +8,6 @@ import ProductShowcase from './components/store/ProductShowcase';
 import StoreTestimonials from './components/store/StoreTestimonials';
 import StoreNewsletter from './components/store/StoreNewsletter';
 import StoreVipNewsletter from './components/store/StoreVipNewsletter';
-import StoreNewsletterPopup from './components/store/StoreNewsletterPopup';
 import StoreFooter from './components/store/StoreFooter';
 import CartDrawer from './components/store/CartDrawer';
 import StoreFloatingWhatsApp from './components/store/StoreFloatingWhatsApp';
@@ -160,9 +159,6 @@ export default function App() {
 
         {/* 10. Botão Flutuante de Suporte via WhatsApp */}
         <StoreFloatingWhatsApp />
-
-        {/* 11. Popup Newsletter (15s) */}
-        <StoreNewsletterPopup />
 
         {/* Botão Flutuante para Voltar ao Topo */}
         {showScrollTop && (
