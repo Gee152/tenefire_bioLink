@@ -38,7 +38,7 @@ export default function StoreFooter({ onSelectCategory }) {
                   Tenerife Beach
                 </span>
                 <span className="font-display text-[9px] uppercase tracking-[0.25em] text-[#C59D5F] font-bold mt-0.5">
-                  Moda Praia · Brasileña
+                  Moda Praia · Brasileña 🇧🇷
                 </span>
               </div>
             </div>
@@ -83,11 +83,11 @@ export default function StoreFooter({ onSelectCategory }) {
               </li>
               <li>
                 <span className="block font-semibold text-white">Secado:</span>
-                <span>A la sombra en plano.</span>
+                <span>Secado rápido.</span>
               </li>
               <li>
-                <span className="block font-semibold text-white">Envíos:</span>
-                <span>Bolsas protectoras prémium.</span>
+                <span className="block font-semibold text-white">Vendas:</span>
+                <span>Sólo trabajamos online por exclusividad Tenerife</span>
               </li>
             </ul>
           </div>

@@ -48,7 +48,7 @@ export const CATEGORIES = [
   },
   {
     id: "bikinis",
-    name: "Bikinis & Bañadores",
+    name: "Bikinis bañadores protección UV 50",
     slug: "bikinis",
     description: "Piezas exclusivas con cortes brasileños, macramé y cristales",
     image: "./products/biquini-safira-dourada-1.png",
@@ -72,6 +72,13 @@ export const CATEGORIES = [
     id: "accesorios",
     name: "Faldas, Pareos & Pantalonas",
     slug: "accesorios",
+    description: "Pareos versátiles, faldas macramé y piezas de verano",
+    image: "./products/pareo-encanto-nordestino-1.png",
+  },
+    {
+    id: "Colección Bañadores familia",
+    name: "Colección Bañadores familia papa mamá y niños inguales protección UV 50",
+    slug: "conjuntos",
     description: "Pareos versátiles, faldas macramé y piezas de verano",
     image: "./products/pareo-encanto-nordestino-1.png",
   },
