@@ -1289,33 +1289,9 @@ export const TESTIMONIALS = [
     name: "Maria",
     city: "Santa Cruz de Tenerife",
     rating: 5,
-    comment: "El Bañador Diosa Macramé y el Pareô Encanto Nordestino superaron todas mis expectativas. El envío dentro de Tenerife llegó rapidísimo. La confección y el calce brasileño son inigualables.",
-    product: "Bañador Diosa Macramé",
-  },
-  {
-    id: 2,
-    name: "Claudia S.",
-    city: "Las Palmas de Gran Canaria",
-    rating: 5,
-    comment: "La atención por Instagram y WhatsApp fue impecable. Me orientaron sobre las tallas y el bikini me sienta perfecto. Los detalles dorados y la calidad de la tela son divinos.",
-    product: "Biquíni Safira Dourada",
-  },
-  {
-    id: 3,
-    name: "Laura V.",
-    city: "Madrid",
-    rating: 5,
-    comment: "Compré el Vestido Atardecer y la Bata Riviera Pink para mis vacaciones en Canarias y fue un acierto total. Se nota la exclusividad de las piezas hechas a mano.",
-    product: "Vestido Atardecer Naranja",
-  },
-  {
-    id: 4,
-    name: "Clienta Verificada",
-    city: "Fuerteventura, Islas Canarias",
-    rating: 5,
     comment: "Maravillosa calidad resistente, fue de vacaciones a Fuerteventura. Impresionante calidad el bolso, sin duda el bikini y la falda de tul quedan espectaculares en el cuerpo; volverá a comprar otros más por la calidad ofrecida y el precio. Compra maravillosa, ¡un nota 10!",
-    product: "Bolsa de Palha & Tul",
-  },
+    product: "Bañador Diosa Macramé",
+  }
 ];
 
 export const generateWhatsAppOrderUrl = (cartItems, customNotes = '') => {

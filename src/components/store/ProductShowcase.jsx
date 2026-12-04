@@ -9,6 +9,7 @@ const SHOWCASE_FILTERS = [
   { id: 'todos', name: 'Colección' },
   { id: 'conjuntos', name: 'Conjuntos' },
   { id: 'bikinis', name: 'Bikinis' },
+  { id: 'banadores', name: 'Bañadores' },
   // { id: 'festival', name: 'Festival' },
 ];
 
