@@ -55,23 +55,23 @@ export default function StoreHero({ onViewCollection }) {
               />
             </div>
           </div>
-
-          {/* Selos de Confiança (5% de distância da logo) */}
-          <div className="mt-[5vh] grid grid-cols-2 sm:flex sm:flex-wrap items-stretch sm:items-center justify-center gap-2 sm:gap-4 w-full max-w-2xl mx-auto text-xs font-semibold text-slate-200">
-            <span className="flex items-center justify-center gap-1.5 sm:gap-2 bg-[#042921]/80 px-2.5 sm:px-4 py-2 sm:py-1.5 rounded-full backdrop-blur-sm shadow-md text-center">
-              <MapPin size={13} className="text-[#E5C378] shrink-0" />
-              <span className="font-display text-[#E5C378] text-[9px] sm:text-[11px] uppercase tracking-wider leading-tight">
-                Tienda Online en Tenerife 📍
-              </span>
-            </span>
-            <span className="flex items-center justify-center gap-1.5 sm:gap-2 bg-[#042921]/80 px-2.5 sm:px-4 py-2 sm:py-1.5 rounded-full backdrop-blur-sm shadow-md text-center">
-              <Truck size={13} className="text-[#C59D5F] shrink-0" />
-              <span className="font-display text-[#E5C378] text-[9px] sm:text-[11px] uppercase tracking-wider leading-tight">
-                Envío a todas Islas Canarias 🇮🇨 y península 📦
-              </span>
-            </span>
-          </div>
         </div>
+      </div>
+
+      {/* 3. Selos de Confiança na Base do Hero (texto livre sem bordas/fundo) */}
+      <div className="relative z-10 max-w-3xl w-full mx-auto px-4 sm:px-4 pb-30 sm:pb-12 grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-center gap-3 sm:gap-8 text-xs font-semibold text-[#FBF9F5]">
+        <span className="flex items-center justify-center gap-1.5 sm:gap-2 text-center drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
+          <MapPin size={14} className="text-[#E5C378] shrink-0" />
+          <span className="font-display text-[#E5C378] text-[10px] sm:text-xs uppercase tracking-wider leading-tight">
+            Tienda Online en Tenerife 📍
+          </span>
+        </span>
+        <span className="flex items-center justify-center gap-1.5 sm:gap-2 text-center drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
+          <Truck size={14} className="text-[#E5C378] shrink-0" />
+          <span className="font-display text-[#E5C378] text-[10px] sm:text-xs uppercase tracking-wider leading-tight">
+            Envío a todas Islas Canarias 🇮🇨 y península 📦
+          </span>
+        </span>
       </div>
     </section>
   );
