@@ -7,6 +7,7 @@ import StoreCategories from './components/store/StoreCategories';
 import ProductShowcase from './components/store/ProductShowcase';
 import StoreTestimonials from './components/store/StoreTestimonials';
 import StoreVipNewsletter from './components/store/StoreVipNewsletter';
+import StoreVideoShowcase from './components/store/StoreVideoShowcase';
 import StoreFooter from './components/store/StoreFooter';
 import CartDrawer from './components/store/CartDrawer';
 import StoreFloatingWhatsApp from './components/store/StoreFloatingWhatsApp';
@@ -146,6 +147,9 @@ export default function App() {
 
         {/* 7. Captura de E-mail para Novedades */}
         <StoreVipNewsletter />
+
+        {/* 7b. Sessão de Vídeos da Coleção */}
+        <StoreVideoShowcase />
 
         {/* 8. Rodapé Institucional com Narrativa Artesanal */}
         <StoreFooter onSelectCategory={setActiveCategory} />
