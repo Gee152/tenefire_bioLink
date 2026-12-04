@@ -5,6 +5,7 @@ const VIDEOS = [
   { id: 'curvy-2', src: './videos/curvy-brasilena-2.mp4', label: 'Colección Curvy Brasileña' },
   { id: 'festival-5', src: './videos/festival-5.mp4', label: 'Festival' },
   { id: 'festival-1', src: './videos/festival-1.mp4', label: 'Nueva Colección' },
+  { id: 'festival-1', src: './videos/festival-1.mp4', label: 'Nueva Colección' }
 ];
 
 export default function StoreVideoShowcase() {
