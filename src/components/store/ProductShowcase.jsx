@@ -10,7 +10,7 @@ const SHOWCASE_FILTERS = [
   { id: 'conjuntos', name: 'Conjuntos' },
   { id: 'bikinis', name: 'Bikinis' },
   { id: 'banadores', name: 'Bañadores' },
-  // { id: 'festival', name: 'Festival' },
+  { id: 'festival', name: 'Festival' },
 ];
 
 const EXTRA_FILTER_LABELS = {
@@ -155,11 +155,9 @@ export default function ProductShowcase({ activeCategory, onSelectCategory }) {
         <div className="reveal-slidedown delay-150 hidden md:flex items-center justify-center gap-3 flex-wrap mb-10 sm:mb-14">
           {SHOWCASE_FILTERS.map((filter) => {
             const isActive =
-              filter.id === 'festival'
-                ? isFestivalActive
-                : filter.id === 'edicion-limitada'
-                ? isEdicionLimitadaActive
-                : isColeccionActive;
+              filter.id === 'todos'
+                ? !activeCategory || activeCategory === 'todos' || activeCategory === 'coleccion'
+                : activeCategory === filter.id;
             return (
               <button
                 key={filter.id}

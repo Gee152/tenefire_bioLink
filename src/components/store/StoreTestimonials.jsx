@@ -65,34 +65,34 @@ export default function StoreTestimonials() {
         <div
           ref={scrollRef}
           onScroll={handleScroll}
-          className="flex md:grid md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 overflow-x-auto md:overflow-visible snap-x snap-mandatory md:snap-none scrollbar-none -mx-4 px-4 md:mx-0 md:px-0 py-2 scroll-smooth"
+          className="flex md:grid md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 overflow-x-auto md:overflow-visible snap-x snap-mandatory md:snap-none scrollbar-none -mx-4 px-[8vw] md:mx-0 md:px-0 py-2 scroll-smooth"
         >
           {TESTIMONIALS.map((item, idx) => (
             <div
               key={item.id}
               style={{ transitionDelay: `${idx * 120}ms` }}
-              className="reveal-card w-[84vw] max-w-[340px] md:w-auto shrink-0 snap-center md:snap-none bg-white p-7 sm:p-8 rounded-3xl border border-[#C59D5F]/25 shadow-sm hover:shadow-xl hover:shadow-[#C59D5F]/10 transition-all flex flex-col justify-between relative select-none"
+              className="reveal-card w-[84vw] max-w-[340px] md:w-auto shrink-0 snap-center md:snap-none bg-white p-7 sm:p-8 rounded-3xl border border-[#C59D5F]/25 shadow-sm hover:shadow-xl hover:shadow-[#C59D5F]/10 transition-all flex flex-col justify-between items-center text-center relative select-none"
             >
               <Quote className="text-[#C59D5F]/15 absolute top-6 right-6 w-12 h-12" />
 
-              <div className="space-y-4 relative z-10">
+              <div className="space-y-4 relative z-10 flex flex-col items-center">
                 {/* Estrelas em Ouro */}
-                <div className="flex text-[#C59D5F]">
+                <div className="flex justify-center text-[#C59D5F]">
                   {[...Array(item.rating)].map((_, i) => (
                     <Star key={i} size={16} fill="currentColor" />
                   ))}
                 </div>
 
                 {/* Comentário */}
-                <p className="text-sm text-[#062B21]/80 leading-relaxed italic font-sans">
+                <p className="text-sm text-[#062B21]/80 leading-relaxed italic font-sans text-center">
                   "{item.comment}"
                 </p>
               </div>
 
               {/* Autor e Produto */}
-              <div className="pt-6 border-t border-[#C59D5F]/20 mt-6 flex items-center justify-between">
-                <div>
-                  <h4 className="font-display font-bold text-sm text-[#062B21] flex items-center gap-1.5">
+              <div className="pt-6 border-t border-[#C59D5F]/20 mt-6 w-full flex flex-col items-center gap-2">
+                <div className="flex flex-col items-center">
+                  <h4 className="font-display font-bold text-sm text-[#062B21] flex items-center justify-center gap-1.5">
                     {item.name}
                     <CheckCircle2 size={13} className="text-emerald-600" title="Compra verificada" />
                   </h4>

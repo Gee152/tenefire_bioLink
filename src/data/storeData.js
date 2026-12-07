@@ -1263,6 +1263,27 @@ export const PRODUCTS = [
     "featured": false,
     "tag": "Nuevo",
     "inStock": true
+  },
+  {
+    "id": "conjunto-polvo-de-oro",
+    "name": "Conjunto Polvo de Oro",
+    "category": "festival",
+    "categoryLabel": "Festival",
+    "price": 69.9,
+    "image": "./products/conjunto-polvo-de-oro-1.jpg",
+    "images": [
+      "./products/conjunto-polvo-de-oro-1.jpg",
+      "./products/conjunto-polvo-de-oro-2.jpg",
+      "./products/conjunto-polvo-de-oro-3.jpg"
+    ],
+    "sizes": [
+      "Viste del 38 al 42"
+    ],
+    "description": "Top + falda dorada con flecos. Ideal para festivales y noches de verano.",
+    "imagePosition": "center 60%",
+    "featured": true,
+    "tag": "Festival",
+    "inStock": true
   }
 ];
 

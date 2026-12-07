@@ -1,19 +1,20 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { CartProvider } from './context/CartContext';
 import StoreHeader from './components/store/StoreHeader';
 import StoreHero from './components/store/StoreHero';
 import StoreTrustBar from './components/store/StoreTrustBar';
 import StoreCategories from './components/store/StoreCategories';
 import ProductShowcase from './components/store/ProductShowcase';
-import StoreTestimonials from './components/store/StoreTestimonials';
-import StoreVipNewsletter from './components/store/StoreVipNewsletter';
-import StoreVideoShowcase from './components/store/StoreVideoShowcase';
-import StoreFooter from './components/store/StoreFooter';
-import CartDrawer from './components/store/CartDrawer';
 import StoreFloatingWhatsApp from './components/store/StoreFloatingWhatsApp';
 import StoreStructuredData from './components/store/StoreStructuredData';
-import StoreBioLink from './components/store/StoreBioLink';
 import { ArrowUp } from 'lucide-react';
+
+const StoreTestimonials = lazy(() => import('./components/store/StoreTestimonials'));
+const StoreVipNewsletter = lazy(() => import('./components/store/StoreVipNewsletter'));
+const StoreVideoShowcase = lazy(() => import('./components/store/StoreVideoShowcase'));
+const StoreFooter = lazy(() => import('./components/store/StoreFooter'));
+const CartDrawer = lazy(() => import('./components/store/CartDrawer'));
+const StoreBioLink = lazy(() => import('./components/store/StoreBioLink'));
 
 const isBioLinkRoute = () => {
   if (typeof window === 'undefined') return false;
@@ -118,7 +119,9 @@ export default function App() {
     <CartProvider>
       <StoreStructuredData />
       {isBioLinkView ? (
-        <StoreBioLink onNavigateToStore={navigateToStore} />
+        <Suspense fallback={null}>
+          <StoreBioLink onNavigateToStore={navigateToStore} />
+        </Suspense>
       ) : (
       <div className="min-h-screen bg-[#FBF9F5] text-[#062B21] flex flex-col font-sans selection:bg-[#C59D5F] selection:text-[#042921] relative">
         {/* 1. Barra de Anúncio e Navegação Principal */}
@@ -142,20 +145,22 @@ export default function App() {
           onSelectCategory={setActiveCategory}
         />
 
-        {/* 6. Prova Social e Depoimentos de Clientas Reais */}
-        <StoreTestimonials />
+        <Suspense fallback={null}>
+          {/* 6. Prova Social e Depoimentos de Clientas Reais */}
+          <StoreTestimonials />
 
-        {/* 7. Captura de E-mail para Novedades */}
-        <StoreVipNewsletter />
+          {/* 7. Captura de E-mail para Novedades */}
+          <StoreVipNewsletter />
 
-        {/* 7b. Sessão de Vídeos da Coleção */}
-        <StoreVideoShowcase />
+          {/* 7b. Sessão de Vídeos da Coleção */}
+          <StoreVideoShowcase />
 
-        {/* 8. Rodapé Institucional com Narrativa Artesanal */}
-        <StoreFooter onSelectCategory={setActiveCategory} />
+          {/* 8. Rodapé Institucional com Narrativa Artesanal */}
+          <StoreFooter onSelectCategory={setActiveCategory} />
 
-        {/* 9. Carrinho Lateral (Slide-over Drawer) com Checkout WhatsApp */}
-        <CartDrawer />
+          {/* 9. Carrinho Lateral (Slide-over Drawer) com Checkout WhatsApp */}
+          <CartDrawer />
+        </Suspense>
 
         {/* 10. Botão Flutuante de Suporte via WhatsApp */}
         <StoreFloatingWhatsApp />

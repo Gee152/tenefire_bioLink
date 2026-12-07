@@ -1,71 +1,86 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { RotateCcw } from 'lucide-react';
 
 const VIDEOS = [
-  { id: 'curvy-2', src: './videos/curvy-brasilena-2.mp4', label: 'Colección Curvy Brasileña' },
-  { id: 'festival-5', src: './videos/festival-5.mp4', label: 'Festival' },
-  { id: 'festival-1', src: './videos/festival-1.mp4', label: 'Nueva Colección' }
+  { id: 'curvy-2', src: './videos/curvy-brasilena-2.mp4', overlayText: 'Colección CURVY' },
+  { id: 'festival-5', src: './videos/festival-5.mp4', overlayText: 'Colección resort festiva' },
+  { id: 'festival-1', src: './videos/festival-1.mp4', overlayText: '' },
 ];
 
 export default function StoreVideoShowcase() {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [showEndTitle, setShowEndTitle] = useState(false);
+  const [showOverlay, setShowOverlay] = useState(true);
+  const [isInView, setIsInView] = useState(false);
+  const sectionRef = useRef(null);
   const videoRef = useRef(null);
 
   useEffect(() => {
-    if (!showEndTitle && videoRef.current) {
+    const el = sectionRef.current;
+    if (!el) return undefined;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsInView(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '250px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!isInView) return undefined;
+    if (videoRef.current) {
       videoRef.current.load();
       videoRef.current.play().catch(() => {});
     }
-  }, [currentIndex, showEndTitle]);
+
+    const currentVideo = VIDEOS[currentIndex];
+    if (currentVideo.overlayText) {
+      setShowOverlay(true);
+      const timer = setTimeout(() => {
+        setShowOverlay(false);
+      }, 15000);
+      return () => clearTimeout(timer);
+    }
+
+    setShowOverlay(false);
+    return undefined;
+  }, [currentIndex, isInView]);
 
   const handleEnded = () => {
-    if (currentIndex < VIDEOS.length - 1) {
-      setCurrentIndex((prev) => prev + 1);
-    } else {
-      setShowEndTitle(true);
-    }
-  };
-
-  const handleReplay = () => {
-    setShowEndTitle(false);
-    setCurrentIndex(0);
+    setCurrentIndex((prev) => (prev + 1) % VIDEOS.length);
   };
 
   return (
     <section
       id="videos"
+      ref={sectionRef}
       className="py-12 sm:py-16 bg-[#042921] text-[#FBF9F5] border-b border-[#C59D5F]/20 relative overflow-hidden"
     >
       <div className="max-w-md sm:max-w-lg mx-auto px-4 sm:px-6">
         <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-[#C59D5F]/35 bg-black aspect-[9/16] max-h-[75vh] mx-auto">
           <video
             ref={videoRef}
-            src={VIDEOS[currentIndex].src}
+            src={isInView ? VIDEOS[currentIndex].src : undefined}
+            preload={isInView ? 'metadata' : 'none'}
             muted
             playsInline
-            autoPlay
+            autoPlay={isInView}
             onEnded={handleEnded}
             className="w-full h-full object-cover"
           />
 
-          {/* Overlay final ao término do último vídeo */}
-          {showEndTitle && (
-            <div className="absolute inset-0 bg-[#042921]/80 backdrop-blur-sm flex flex-col items-center justify-center text-center p-6 animate-fadeIn">
+          {/* Texto sobreposto durante 15s (posicionado mais abaixo e fonte menor) */}
+          {showOverlay && VIDEOS[currentIndex].overlayText && (
+            <div className="absolute inset-0 pointer-events-none flex items-end justify-center pb-12 px-6 bg-gradient-to-t from-black/50 via-transparent to-transparent animate-fadeIn">
               <h2
-                className="text-white text-5xl sm:text-6xl font-normal leading-tight drop-shadow-[0_4px_18px_rgba(0,0,0,0.75)]"
+                className="text-white text-2xl sm:text-3xl font-normal text-center leading-tight drop-shadow-[0_4px_18px_rgba(0,0,0,0.85)]"
                 style={{ fontFamily: "'Brittany Signature', 'Allura', cursive" }}
               >
-                Nueva Colección
+                {VIDEOS[currentIndex].overlayText}
               </h2>
-              <button
-                type="button"
-                onClick={handleReplay}
-                className="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#C59D5F] to-[#DFC082] text-[#042921] font-display text-xs font-bold uppercase tracking-wider shadow-lg hover:brightness-110 active:scale-95 transition-all cursor-pointer"
-              >
-                <RotateCcw size={14} />
-                <span>Ver de nuevo</span>
-              </button>
             </div>
           )}
 
@@ -76,12 +91,9 @@ export default function StoreVideoShowcase() {
                 key={v.id}
                 type="button"
                 aria-label={`Ver vídeo ${idx + 1}`}
-                onClick={() => {
-                  setShowEndTitle(false);
-                  setCurrentIndex(idx);
-                }}
+                onClick={() => setCurrentIndex(idx)}
                 className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                  idx === currentIndex && !showEndTitle
+                  idx === currentIndex
                     ? 'w-7 bg-[#E5C378]'
                     : 'w-2.5 bg-white/45 hover:bg-white/75'
                 }`}
