@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 
 const VIDEOS = [
-  { id: 'curvy-2', src: './videos/curvy-brasilena-2.mp4', overlayText: 'Colección CURVY' },
+  { id: 'curvy-2', src: './videos/curvy-brasilena-2.mp4', overlayText: 'Colección Curvy' },
   { id: 'festival-5', src: './videos/festival-5.mp4', overlayText: 'Colección resort festiva' },
   { id: 'festival-1', src: './videos/festival-1.mp4', overlayText: '' },
 ];
@@ -33,7 +33,7 @@ export default function StoreVideoShowcase() {
     if (!isInView) return undefined;
     if (videoRef.current) {
       videoRef.current.load();
-      videoRef.current.play().catch(() => {});
+      videoRef.current.play().catch(() => { });
     }
 
     const currentVideo = VIDEOS[currentIndex];
@@ -92,11 +92,10 @@ export default function StoreVideoShowcase() {
                 type="button"
                 aria-label={`Ver vídeo ${idx + 1}`}
                 onClick={() => setCurrentIndex(idx)}
-                className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                  idx === currentIndex
+                className={`h-1.5 rounded-full transition-all cursor-pointer ${idx === currentIndex
                     ? 'w-7 bg-[#E5C378]'
                     : 'w-2.5 bg-white/45 hover:bg-white/75'
-                }`}
+                  }`}
               />
             ))}
           </div>

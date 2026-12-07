@@ -21,12 +21,12 @@ export default function StoreHeader({ activeCategory, onSelectCategory }) {
 
   const searchResults = searchQuery.trim()
     ? PRODUCTS.filter((p) => {
-        const q = searchQuery.toLowerCase();
-        return (
-          p.name.toLowerCase().includes(q) ||
-          (p.categoryLabel && p.categoryLabel.toLowerCase().includes(q))
-        );
-      }).slice(0, 6)
+      const q = searchQuery.toLowerCase();
+      return (
+        p.name.toLowerCase().includes(q) ||
+        (p.categoryLabel && p.categoryLabel.toLowerCase().includes(q))
+      );
+    }).slice(0, 6)
     : [];
 
   useEffect(() => {
@@ -192,11 +192,10 @@ export default function StoreHeader({ activeCategory, onSelectCategory }) {
               <button
                 key={item.id}
                 onClick={() => handleNavClick(item.id)}
-                className={`w-full text-left py-3.5 text-sm font-medium transition-colors cursor-pointer ${
-                  activeCategory === item.id
+                className={`w-full text-left py-3.5 text-sm font-medium transition-colors cursor-pointer ${activeCategory === item.id
                     ? 'text-[#C59D5F] font-semibold'
                     : 'text-[#062B21] hover:text-[#C59D5F]'
-                }`}
+                  }`}
               >
                 {item.label}
               </button>
@@ -217,11 +216,10 @@ export default function StoreHeader({ activeCategory, onSelectCategory }) {
 
         {/* Barra Superior Principal */}
         <nav
-          className={`w-full transition-all duration-300 border-b ${
-            isScrolled
+          className={`w-full transition-all duration-300 border-b ${isScrolled
               ? 'bg-[#0B3E2F]/95 backdrop-blur-md border-[#C59D5F]/30 shadow-xl'
               : 'bg-[#0B3E2F] border-[#C59D5F]/20'
-          }`}
+            }`}
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3 sm:gap-4">
             {/* Logo Tenerife Beach - Centralizada no Mobile, à Esquerda no Desktop */}
@@ -250,11 +248,10 @@ export default function StoreHeader({ activeCategory, onSelectCategory }) {
             <div className="hidden lg:flex items-center gap-1 xl:gap-1.5 flex-1 justify-center max-w-4xl mx-2">
               <button
                 onClick={() => handleNavClick('todos')}
-                className={`inline-flex items-center justify-center h-10 px-3.5 xl:px-4 rounded-full text-xs font-bold tracking-wider uppercase transition-all duration-200 cursor-pointer whitespace-nowrap ${
-                  activeCategory === 'todos' || !activeCategory
+                className={`inline-flex items-center justify-center h-10 px-3.5 xl:px-4 rounded-full text-xs font-bold tracking-wider uppercase transition-all duration-200 cursor-pointer whitespace-nowrap ${activeCategory === 'todos' || !activeCategory
                     ? 'bg-gradient-to-r from-[#C59D5F] to-[#DFC082] text-[#042921] shadow-md shadow-[#C59D5F]/30 scale-105'
                     : 'text-[#FBF9F5]/90 hover:text-[#E5C378] hover:bg-white/10'
-                }`}
+                  }`}
               >
                 Colección
               </button>
@@ -263,11 +260,10 @@ export default function StoreHeader({ activeCategory, onSelectCategory }) {
                 <button
                   key={item.id}
                   onClick={() => handleNavClick(item.id)}
-                  className={`inline-flex items-center justify-center h-10 px-3 xl:px-3.5 rounded-full text-xs font-bold tracking-wider uppercase transition-all duration-200 cursor-pointer whitespace-nowrap ${
-                    activeCategory === item.id
+                  className={`inline-flex items-center justify-center h-10 px-3 xl:px-3.5 rounded-full text-xs font-bold tracking-wider uppercase transition-all duration-200 cursor-pointer whitespace-nowrap ${activeCategory === item.id
                       ? 'bg-gradient-to-r from-[#C59D5F] to-[#DFC082] text-[#042921] shadow-md shadow-[#C59D5F]/30 scale-105'
                       : 'text-[#FBF9F5]/90 hover:text-[#E5C378] hover:bg-white/10'
-                  }`}
+                    }`}
                 >
                   {item.shortLabel}
                 </button>

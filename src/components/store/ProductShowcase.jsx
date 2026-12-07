@@ -71,8 +71,8 @@ export default function ProductShowcase({ activeCategory, onSelectCategory }) {
   const currentFilterLabel = isFestivalActive
     ? 'Festival'
     : isEdicionLimitadaActive
-    ? 'Colección exclusiva · Edición limitada'
-    : EXTRA_FILTER_LABELS[activeCategory] ||
+      ? 'Colección exclusiva · Edición limitada'
+      : EXTRA_FILTER_LABELS[activeCategory] ||
       CATEGORIES.find((c) => c.id === activeCategory && c.id !== 'todos')?.name ||
       'Colección';
 
@@ -162,11 +162,10 @@ export default function ProductShowcase({ activeCategory, onSelectCategory }) {
               <button
                 key={filter.id}
                 onClick={() => onSelectCategory(filter.id)}
-                className={`px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer font-display ${
-                  isActive
+                className={`px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer font-display ${isActive
                     ? 'bg-gradient-to-r from-[#C59D5F] via-[#DFC082] to-[#B58C4B] text-[#042921] shadow-md shadow-[#C59D5F]/30 scale-105'
                     : 'bg-white text-[#062B21] border border-[#C59D5F]/30 hover:border-[#C59D5F] hover:text-[#C59D5F]'
-                }`}
+                  }`}
               >
                 {filter.name}
               </button>
@@ -224,161 +223,159 @@ export default function ProductShowcase({ activeCategory, onSelectCategory }) {
             </button>
           </div>
         ) : (
-        <div
-          ref={scrollRef}
-          onScroll={handleScroll}
-          className="flex sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 lg:gap-10 overflow-x-auto sm:overflow-visible snap-x snap-mandatory sm:snap-none scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0 py-2 scroll-smooth"
-        >
-          {filteredProducts.map((product, idx) => {
-            const isHovered = hoveredCardId === product.id;
-            const hasMultipleImages = product.images && product.images.length > 1;
-            const displayImage =
-              isHovered && hasMultipleImages ? product.images[1] : product.image;
+          <div
+            ref={scrollRef}
+            onScroll={handleScroll}
+            className="flex sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 lg:gap-10 overflow-x-auto sm:overflow-visible snap-x snap-mandatory sm:snap-none scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0 py-2 scroll-smooth"
+          >
+            {filteredProducts.map((product, idx) => {
+              const isHovered = hoveredCardId === product.id;
+              const hasMultipleImages = product.images && product.images.length > 1;
+              const displayImage =
+                isHovered && hasMultipleImages ? product.images[1] : product.image;
 
-            const selectedSize =
-              selectedSizesByProduct[product.id] ||
-              (product.sizes && product.sizes.length > 0 ? product.sizes[0] : 'Única');
+              const selectedSize =
+                selectedSizesByProduct[product.id] ||
+                (product.sizes && product.sizes.length > 0 ? product.sizes[0] : 'Única');
 
-            const isJustAdded = addedAnimationId === product.id;
+              const isJustAdded = addedAnimationId === product.id;
 
-            return (
-              <div
-                key={product.id}
-                tabIndex={0}
-                onFocus={(e) => {
-                  if (window.innerWidth < 640) {
-                    e.currentTarget.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
-                  }
-                }}
-                onMouseEnter={() => setHoveredCardId(product.id)}
-                onMouseLeave={() => setHoveredCardId(null)}
-                onClick={() => setSelectedProductForModal(product)}
-                style={{ transitionDelay: `${(idx % 6) * 70}ms` }}
-                className="reveal-card w-[82vw] max-w-[315px] sm:w-auto shrink-0 snap-center sm:snap-none group flex flex-col bg-white rounded-3xl border border-[#C59D5F]/20 hover:border-[#C59D5F] focus:outline-none focus-within:border-[#C59D5F] focus-within:ring-2 focus-within:ring-[#C59D5F]/35 overflow-hidden shadow-sm hover:shadow-2xl hover:shadow-[#C59D5F]/20 transition-all duration-300 cursor-pointer select-none"
-              >
-                {/* Imagem do Produto: Preenche 100% até as bordas do card sem fundo branco */}
-                <div className="relative h-[45vh] min-h-[280px] max-h-[360px] sm:h-auto sm:aspect-[3/4] bg-[#062B21]/5 overflow-hidden">
-                  <img
-                    src={displayImage}
-                    alt={`${product.name} - Bikini y moda playa de lujo en Tenerife, Islas Canarias`}
-                    title={`${product.name} | Tenerife Beach`}
-                    className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-                    style={{ objectPosition: product.imagePosition || 'center top' }}
-                    loading="lazy"
-                    decoding="async"
-                    onError={(e) => {
-                      if (!e.currentTarget.dataset.retried) {
-                        e.currentTarget.dataset.retried = 'true';
-                        const current = e.currentTarget.src;
-                        if (current.includes('trenza-negra')) {
-                          e.currentTarget.src = './products/conjunto-trenza-negra-1.png';
-                        } else if (current.includes('conjunto-falda-trenza-negra-1')) {
-                          e.currentTarget.src = './products/falda-trenza-negra-1.png';
-                        } else if (current.includes('conjunto-falda-trenza-negra-2')) {
-                          e.currentTarget.src = './products/falda-trenza-negra-2.png';
+              return (
+                <div
+                  key={product.id}
+                  tabIndex={0}
+                  onFocus={(e) => {
+                    if (window.innerWidth < 640) {
+                      e.currentTarget.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
+                    }
+                  }}
+                  onMouseEnter={() => setHoveredCardId(product.id)}
+                  onMouseLeave={() => setHoveredCardId(null)}
+                  onClick={() => setSelectedProductForModal(product)}
+                  style={{ transitionDelay: `${(idx % 6) * 70}ms` }}
+                  className="reveal-card w-[82vw] max-w-[315px] sm:w-auto shrink-0 snap-center sm:snap-none group flex flex-col bg-white rounded-3xl border border-[#C59D5F]/20 hover:border-[#C59D5F] focus:outline-none focus-within:border-[#C59D5F] focus-within:ring-2 focus-within:ring-[#C59D5F]/35 overflow-hidden shadow-sm hover:shadow-2xl hover:shadow-[#C59D5F]/20 transition-all duration-300 cursor-pointer select-none"
+                >
+                  {/* Imagem do Produto: Preenche 100% até as bordas do card sem fundo branco */}
+                  <div className="relative h-[45vh] min-h-[280px] max-h-[360px] sm:h-auto sm:aspect-[3/4] bg-[#062B21]/5 overflow-hidden">
+                    <img
+                      src={displayImage}
+                      alt={`${product.name} - Bikini y moda playa de lujo en Tenerife, Islas Canarias`}
+                      title={`${product.name} | Tenerife Beach`}
+                      className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                      style={{ objectPosition: product.imagePosition || 'center top' }}
+                      loading="lazy"
+                      decoding="async"
+                      onError={(e) => {
+                        if (!e.currentTarget.dataset.retried) {
+                          e.currentTarget.dataset.retried = 'true';
+                          const current = e.currentTarget.src;
+                          if (current.includes('trenza-negra')) {
+                            e.currentTarget.src = './products/conjunto-trenza-negra-1.png';
+                          } else if (current.includes('conjunto-falda-trenza-negra-1')) {
+                            e.currentTarget.src = './products/falda-trenza-negra-1.png';
+                          } else if (current.includes('conjunto-falda-trenza-negra-2')) {
+                            e.currentTarget.src = './products/falda-trenza-negra-2.png';
+                          }
                         }
-                      }
-                    }}
-                  />
-
-                  {/* Badge de Tag em Ouro Nobre */}
-                  {product.tag && (
-                    <span className="absolute top-3.5 left-3.5 bg-gradient-to-r from-[#C59D5F] to-[#DFC082] text-[#042921] text-[11px] font-black px-3.5 py-1 rounded-full uppercase tracking-wider shadow-md z-10 font-display">
-                      {product.tag}
-                    </span>
-                  )}
-
-                  {/* Badge de Vistas/Fotos Sequenciais */}
-                  {hasMultipleImages && (
-                    <span className="absolute top-3.5 right-3.5 bg-[#042921]/85 border border-[#C59D5F]/40 text-[#E5C378] text-[11px] font-bold px-2.5 py-1 rounded-full backdrop-blur-sm z-10 shadow-sm flex items-center gap-1 font-display">
-                      <span>{product.images.length} fotos</span>
-                    </span>
-                  )}
-
-                  {/* Botão de Vista Rápida no Hover */}
-                  <div className="absolute inset-x-0 bottom-4 px-6 flex justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10">
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setSelectedProductForModal(product);
                       }}
-                      className="w-full py-3 rounded-full bg-[#042921]/90 hover:bg-[#042921] text-[#E5C378] border border-[#C59D5F]/40 text-xs font-bold uppercase tracking-wider backdrop-blur-sm shadow-lg flex items-center justify-center gap-2 transition-transform active:scale-95 font-display"
-                    >
-                      <Eye size={16} />
-                      <span>Vista Rápida</span>
-                    </button>
-                  </div>
-                </div>
+                    />
 
-                {/* Conteúdo e Detalhes do Produto */}
-                <div className="p-4 sm:p-6 flex flex-col flex-1 justify-between space-y-2.5 sm:space-y-4">
-                  <div>
-                    <span className="text-[10px] sm:text-[11px] uppercase font-bold tracking-widest text-[#C59D5F] font-display">
-                      {product.categoryLabel}
-                    </span>
-                    <h3 className="font-display text-base sm:text-xl font-bold text-[#062B21] group-hover:text-[#C59D5F] transition-colors line-clamp-1 mt-0.5 sm:mt-1">
-                      {product.name}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-[#062B21]/70 line-clamp-1 sm:line-clamp-2 mt-1 sm:mt-1.5 leading-relaxed font-sans">
-                      {product.description}
-                    </p>
-                  </div>
-
-                  {/* Preço e Seletor de Tamanhos */}
-                  <div className="pt-2.5 sm:pt-3 border-t border-[#C59D5F]/20 space-y-2.5 sm:space-y-3">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-lg sm:text-2xl font-bold font-display text-[#C59D5F] shrink-0">
-                        {formatPrice(product.price)}
+                    {/* Badge de Tag em Ouro Nobre */}
+                    {product.tag && (
+                      <span className="absolute top-3.5 left-3.5 bg-gradient-to-r from-[#C59D5F] to-[#DFC082] text-[#042921] text-[11px] font-black px-3.5 py-1 rounded-full uppercase tracking-wider shadow-md z-10 font-display">
+                        {product.tag}
                       </span>
+                    )}
 
-                      {/* Seletor de Tamanhos em Pílulas */}
-                      {product.sizes && product.sizes.length > 0 && (
-                        <div className="flex items-center gap-1.5">
-                          {product.sizes.map((sz) => (
-                            <button
-                              key={sz}
-                              onClick={(e) => handleSizeSelect(product.id, sz, e)}
-                              className={`min-w-7 h-7 sm:min-w-8 sm:h-8 px-2.5 rounded-lg text-[11px] font-bold transition-all cursor-pointer flex items-center justify-center whitespace-nowrap ${
-                                selectedSize === sz
-                                  ? 'bg-[#062B21] text-[#E5C378] border border-[#C59D5F] shadow-sm'
-                                  : 'bg-[#FBF9F5] text-[#062B21] border border-[#C59D5F]/30 hover:border-[#C59D5F]'
-                              }`}
-                              title={sz}
-                            >
-                              {sz}
-                            </button>
-                          ))}
-                        </div>
-                      )}
+                    {/* Badge de Vistas/Fotos Sequenciais */}
+                    {hasMultipleImages && (
+                      <span className="absolute top-3.5 right-3.5 bg-[#042921]/85 border border-[#C59D5F]/40 text-[#E5C378] text-[11px] font-bold px-2.5 py-1 rounded-full backdrop-blur-sm z-10 shadow-sm flex items-center gap-1 font-display">
+                        <span>{product.images.length} fotos</span>
+                      </span>
+                    )}
+
+                    {/* Botão de Vista Rápida no Hover */}
+                    <div className="absolute inset-x-0 bottom-4 px-6 flex justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10">
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setSelectedProductForModal(product);
+                        }}
+                        className="w-full py-3 rounded-full bg-[#042921]/90 hover:bg-[#042921] text-[#E5C378] border border-[#C59D5F]/40 text-xs font-bold uppercase tracking-wider backdrop-blur-sm shadow-lg flex items-center justify-center gap-2 transition-transform active:scale-95 font-display"
+                      >
+                        <Eye size={16} />
+                        <span>Vista Rápida</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Conteúdo e Detalhes do Produto */}
+                  <div className="p-4 sm:p-6 flex flex-col flex-1 justify-between space-y-2.5 sm:space-y-4">
+                    <div>
+                      <span className="text-[10px] sm:text-[11px] uppercase font-bold tracking-widest text-[#C59D5F] font-display">
+                        {product.categoryLabel}
+                      </span>
+                      <h3 className="font-display text-base sm:text-xl font-bold text-[#062B21] group-hover:text-[#C59D5F] transition-colors line-clamp-1 mt-0.5 sm:mt-1">
+                        {product.name}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-[#062B21]/70 line-clamp-1 sm:line-clamp-2 mt-1 sm:mt-1.5 leading-relaxed font-sans">
+                        {product.description}
+                      </p>
                     </div>
 
-                    {/* Botão Adicionar ao Carrinho */}
-                    <button
-                      onClick={(e) => handleQuickAdd(product, e)}
-                      className={`w-full py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-bold transition-all duration-300 flex items-center justify-center gap-2 shadow-md cursor-pointer ${
-                        isJustAdded
-                          ? 'bg-emerald-600 text-white'
-                          : 'bg-[#0B3E2F] hover:bg-gradient-to-r hover:from-[#C59D5F] hover:to-[#DFC082] text-[#E5C378] hover:text-[#042921] border border-[#C59D5F]/40 active:scale-95'
-                      }`}
-                    >
-                      {isJustAdded ? (
-                        <>
-                          <Check size={16} />
-                          <span>¡Agregado!</span>
-                        </>
-                      ) : (
-                        <>
-                          <ShoppingBag size={16} />
-                          <span className="font-display uppercase tracking-wider text-xs">Agregar</span>
-                        </>
-                      )}
-                    </button>
+                    {/* Preço e Seletor de Tamanhos */}
+                    <div className="pt-2.5 sm:pt-3 border-t border-[#C59D5F]/20 space-y-2.5 sm:space-y-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-lg sm:text-2xl font-bold font-display text-[#C59D5F] shrink-0">
+                          {formatPrice(product.price)}
+                        </span>
+
+                        {/* Seletor de Tamanhos em Pílulas */}
+                        {product.sizes && product.sizes.length > 0 && (
+                          <div className="flex items-center gap-1.5">
+                            {product.sizes.map((sz) => (
+                              <button
+                                key={sz}
+                                onClick={(e) => handleSizeSelect(product.id, sz, e)}
+                                className={`min-w-7 h-7 sm:min-w-8 sm:h-8 px-2.5 rounded-lg text-[11px] font-bold transition-all cursor-pointer flex items-center justify-center whitespace-nowrap ${selectedSize === sz
+                                    ? 'bg-[#062B21] text-[#E5C378] border border-[#C59D5F] shadow-sm'
+                                    : 'bg-[#FBF9F5] text-[#062B21] border border-[#C59D5F]/30 hover:border-[#C59D5F]'
+                                  }`}
+                                title={sz}
+                              >
+                                {sz}
+                              </button>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Botão Adicionar ao Carrinho */}
+                      <button
+                        onClick={(e) => handleQuickAdd(product, e)}
+                        className={`w-full py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-bold transition-all duration-300 flex items-center justify-center gap-2 shadow-md cursor-pointer ${isJustAdded
+                            ? 'bg-emerald-600 text-white'
+                            : 'bg-[#0B3E2F] hover:bg-gradient-to-r hover:from-[#C59D5F] hover:to-[#DFC082] text-[#E5C378] hover:text-[#042921] border border-[#C59D5F]/40 active:scale-95'
+                          }`}
+                      >
+                        {isJustAdded ? (
+                          <>
+                            <Check size={16} />
+                            <span>¡Agregado!</span>
+                          </>
+                        ) : (
+                          <>
+                            <ShoppingBag size={16} />
+                            <span className="font-display uppercase tracking-wider text-xs">Agregar</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
                   </div>
                 </div>
-              </div>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
         )}
 
         {/* Indicadores de Pontos no Mobile (Sem números - Janela Dinâmica Deslizante) */}
@@ -415,15 +412,14 @@ export default function ProductShowcase({ activeCategory, onSelectCategory }) {
                     key={idx}
                     onClick={() => scrollToSlide(idx)}
                     aria-label={`Ir al producto ${idx + 1}`}
-                    className={`transition-all duration-300 rounded-full cursor-pointer ${
-                      isActive
+                    className={`transition-all duration-300 rounded-full cursor-pointer ${isActive
                         ? 'w-6 h-2 bg-[#C59D5F]'
                         : isEdge
-                        ? 'w-1.5 h-1.5 bg-[#C59D5F]/25'
-                        : dist === 1
-                        ? 'w-2 h-2 bg-[#C59D5F]/50'
-                        : 'w-2 h-2 bg-[#C59D5F]/35 hover:bg-[#C59D5F]/60'
-                    }`}
+                          ? 'w-1.5 h-1.5 bg-[#C59D5F]/25'
+                          : dist === 1
+                            ? 'w-2 h-2 bg-[#C59D5F]/50'
+                            : 'w-2 h-2 bg-[#C59D5F]/35 hover:bg-[#C59D5F]/60'
+                      }`}
                   />
                 );
               });
@@ -486,14 +482,14 @@ export default function ProductShowcase({ activeCategory, onSelectCategory }) {
                   cat.id === 'festival'
                     ? isFestivalActive
                     : cat.id === 'edicion-limitada'
-                    ? isEdicionLimitadaActive
-                    : isColeccionActive;
+                      ? isEdicionLimitadaActive
+                      : isColeccionActive;
                 const count =
                   cat.id === 'festival'
                     ? PRODUCTS.filter((p) => p.category === 'festival').length
                     : cat.id === 'edicion-limitada'
-                    ? PRODUCTS.filter((p) => p.category === 'edicion-limitada').length
-                    : PRODUCTS.length;
+                      ? PRODUCTS.filter((p) => p.category === 'edicion-limitada').length
+                      : PRODUCTS.length;
 
                 return (
                   <button
@@ -502,19 +498,17 @@ export default function ProductShowcase({ activeCategory, onSelectCategory }) {
                       onSelectCategory(cat.id);
                       setIsFilterModalOpen(false);
                     }}
-                    className={`w-full flex items-center justify-between p-3.5 rounded-2xl text-left transition-all border cursor-pointer active:scale-[0.98] ${
-                      isSelected
+                    className={`w-full flex items-center justify-between p-3.5 rounded-2xl text-left transition-all border cursor-pointer active:scale-[0.98] ${isSelected
                         ? 'bg-gradient-to-r from-[#0B3E2F] to-[#042921] text-[#FBF9F5] border-[#C59D5F] shadow-md shadow-[#042921]/20'
                         : 'bg-white hover:bg-[#F2EDE2]/70 text-[#062B21] border-[#C59D5F]/20'
-                    }`}
+                      }`}
                   >
                     <div className="flex items-center gap-3">
                       <div
-                        className={`w-5 h-5 rounded-full flex items-center justify-center border transition-all ${
-                          isSelected
+                        className={`w-5 h-5 rounded-full flex items-center justify-center border transition-all ${isSelected
                             ? 'bg-[#C59D5F] border-[#DFC082] text-[#042921]'
                             : 'border-slate-300 bg-white'
-                        }`}
+                          }`}
                       >
                         {isSelected && <Check size={12} className="stroke-[3]" />}
                       </div>
@@ -524,11 +518,10 @@ export default function ProductShowcase({ activeCategory, onSelectCategory }) {
                     </div>
 
                     <span
-                      className={`text-[11px] font-sans px-2.5 py-0.5 rounded-full ${
-                        isSelected
+                      className={`text-[11px] font-sans px-2.5 py-0.5 rounded-full ${isSelected
                           ? 'bg-[#C59D5F]/25 text-[#E5C378] font-bold'
                           : 'bg-slate-100 text-slate-500 font-medium'
-                      }`}
+                        }`}
                     >
                       {count === 0 ? 'Próximamente' : `${count} ${count === 1 ? 'modelo' : 'modelos'}`}
                     </span>
