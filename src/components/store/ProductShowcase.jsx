@@ -479,17 +479,10 @@ export default function ProductShowcase({ activeCategory, onSelectCategory }) {
 
               {SHOWCASE_FILTERS.map((cat) => {
                 const isSelected =
-                  cat.id === 'festival'
-                    ? isFestivalActive
-                    : cat.id === 'edicion-limitada'
-                      ? isEdicionLimitadaActive
-                      : isColeccionActive;
-                const count =
-                  cat.id === 'festival'
-                    ? PRODUCTS.filter((p) => p.category === 'festival').length
-                    : cat.id === 'edicion-limitada'
-                      ? PRODUCTS.filter((p) => p.category === 'edicion-limitada').length
-                      : PRODUCTS.length;
+                  cat.id === 'todos'
+                    ? !activeCategory || activeCategory === 'todos' || activeCategory === 'coleccion'
+                    : activeCategory === cat.id;
+                const count = PRODUCTS.filter((p) => filterProductByCategory(p, cat.id)).length;
 
                 return (
                   <button
